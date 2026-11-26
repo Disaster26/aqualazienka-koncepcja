@@ -6,6 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Salon łazienek Piaseczno - Aqua | płytki, wanny, kabiny, wizualizacje 3D</title>
 <meta name="description" content="Salon łazienek Aqua w Piasecznie, ul. Dworcowa 10: 500 m² ekspozycji, płytki, gresy, wanny, kabiny, armatura i meble. Wizualizacja łazienki 3D gratis. Tel. 501 594 063.">
+<link rel="canonical" href="https://wylinka-podglad.pl/aqualazienka-koncepcja/">
+<meta property="og:type" content="website"><meta property="og:locale" content="pl_PL"><meta property="og:title" content="Salon łazienek Piaseczno - Aqua | płytki, wanny, kabiny, wizualizacje 3D"><meta property="og:description" content="Salon łazienek Aqua w Piasecznie, ul. Dworcowa 10: 500 m² ekspozycji, płytki, gresy, wanny, kabiny, armatura i meble. Wizualizacja łazienki 3D gratis. Tel. 501 594 063."><meta property="og:url" content="https://wylinka-podglad.pl/aqualazienka-koncepcja/"><meta property="og:image" content="https://wylinka-podglad.pl/aqualazienka-koncepcja/img/hero-2000.webp">
 <meta name="theme-color" content="#17181B">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch.png">
@@ -270,47 +272,135 @@ form .btn{margin-top:22px;width:100%}
 .wylinka-badge:hover .wy-old,.wylinka-badge:focus-visible .wy-old{transform:translate(9px,7px) rotate(9deg);opacity:0}
 .wylinka-badge:hover .wy-pod,.wylinka-badge:focus-visible .wy-pod{opacity:1}
 @media (prefers-reduced-motion:reduce){.wylinka-badge .wy-old,.wylinka-badge .wy-pod{transition:none}.wylinka-badge:hover .wy-old,.wylinka-badge:focus-visible .wy-old{transform:none;opacity:.45}.wylinka-badge:hover .wy-pod,.wylinka-badge:focus-visible .wy-pod{opacity:0}}
-</style>
-</head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="kr" viewBox="0 0 22 30"><path d="M11 1.5C11 1.5 2 12.2 2 19.2a9 9 0 0 0 18 0C20 12.2 11 1.5 11 1.5z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M14.5 13.5c-3.6 1.6-6.6 5-6.2 9.2M16.6 18.2c-2.6 1-4.6 3.1-4.8 6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
-</svg>
 
+/* podstrony */
+.ph{position:relative;background:var(--ink);color:#fff;padding:calc(var(--hh) + 28px) 0 clamp(48px,6vw,96px);overflow:hidden}
+.ph-g{display:grid;gap:clamp(28px,4vw,72px);align-items:center;grid-template-columns:minmax(0,1fr)}
+.ph-g>*,.txt2>*,.rez>*,.kt>*,.faq-g>*{min-width:0}
+.txt2,.rez{grid-template-columns:minmax(0,1fr)}
+@media (min-width:1000px){.ph-g{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}}
+.bc{display:flex;flex-wrap:wrap;gap:6px 10px;list-style:none;margin:0 0 22px;padding:0;font-size:14.5px;color:rgba(255,255,255,.66)}
+.bc li+li::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold);margin:0 10px 2px 0;vertical-align:middle}
+.bc a{text-decoration:none;color:rgba(255,255,255,.85)}
+.bc a:hover{color:#fff;text-decoration:underline}
+.ph h1{font-size:clamp(34px,2.6vw + 18px,72px);max-width:17ch}
+.ph .lead{margin-top:18px;max-width:54ch;font-size:clamp(17px,.35vw + 15.5px,21px);font-weight:300;color:rgba(255,255,255,.86)}
+.ph .cta{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+.ph-f{margin:0;position:relative;max-width:620px;width:100%;justify-self:end}
+.ph-f::before{content:"";position:absolute;inset:-12px 12px 12px -12px;border:1.5px solid var(--gold);pointer-events:none}
+.ph-f img{position:relative;width:100%;aspect-ratio:4/3;object-fit:cover}
+.ph-f.pion img{aspect-ratio:4/5}
+.ph-f.kolo{max-width:400px;border-radius:50%}
+.ph-f.kolo::before{inset:-14px;border-radius:50%}
+.ph-f.kolo img{border-radius:50%;aspect-ratio:1}
+@media (max-width:999px){.ph-f{justify-self:start;max-width:560px;margin-left:12px;width:calc(100% - 12px)}}
+.lnk{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-weight:500;text-decoration:none;border-bottom:1.5px solid var(--gold);padding-bottom:2px}
+.lnk::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+.lnk:hover{color:var(--goldd)}
+.salon .lnk,.ph .lnk{color:#fff}
+.of a{text-decoration:none;display:block}
+.of a:hover h3{color:var(--goldd)}
+.of a:hover img{transform:scale(1.035)}
+.of img{transition:transform .6s cubic-bezier(.3,.7,.4,1)}
+.of .wiecej{display:inline-block;margin-top:10px;font-size:15px;font-weight:500;border-bottom:1px solid var(--gold)}
+.of-grid.c3{grid-template-columns:1fr 1fr}
+@media (min-width:1000px){.of-grid.c3{grid-template-columns:repeat(3,1fr)}}
+.gr{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:600px){.gr{grid-template-columns:1fr 1fr}}
+@media (min-width:1100px){.gr{grid-template-columns:repeat(3,1fr)}}
+.gr.pion{grid-template-columns:1fr 1fr}
+@media (min-width:900px){.gr.pion{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1300px){.gr.pion{grid-template-columns:repeat(4,1fr)}}
+.gr figure{margin:0}
+.gr button{display:block;width:100%;padding:0;border:0;background:var(--line);cursor:zoom-in;aspect-ratio:16/9;overflow:hidden}
+.gr.pion button{aspect-ratio:3/4}
+.gr img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.3,.7,.4,1)}
+.gr button:hover img{transform:scale(1.035)}
+.gr figcaption{margin-top:8px;font-size:15px;color:var(--mut)}
+.kroki{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:k}
+@media (min-width:900px){.kroki{grid-template-columns:repeat(3,1fr);gap:40px}}
+.kroki li{padding:24px 0;border-top:1px solid var(--line);counter-increment:k}
+.kroki li::before{content:counter(k);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);font:500 19px/1 Lora,Georgia,serif;margin-bottom:14px}
+.kroki h3{font-size:22px}
+.kroki p{margin-top:8px;color:var(--mut);font-size:16px}
+.txt2{display:grid;gap:clamp(30px,4vw,80px)}
+@media (min-width:1000px){.txt2{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.txt2 p+p{margin-top:16px}
+.txt2 .ink2{color:var(--ink2)}
+.lista{list-style:none;margin:0;padding:0;display:grid;gap:0}
+@media (min-width:600px){.lista{grid-template-columns:1fr 1fr;column-gap:32px}}
+.lista li{padding:14px 0 14px 26px;border-top:1px solid var(--line);position:relative}
+.lista li::before{content:"";position:absolute;left:2px;top:23px;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--gold)}
+.inne{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.inne a{padding:10px 18px;border:1px solid var(--gold);text-decoration:none;font-size:16px}
+.inne a:hover{background:var(--gold)}
+.inne a[aria-current]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pas-cta{background:var(--sz);padding:clamp(40px,5vw,72px) 0}
+.pas-cta .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.pas-cta h2{font-size:clamp(26px,1.6vw + 18px,44px);max-width:22ch}
+.pas-cta p{margin-top:8px;color:var(--mut);max-width:56ch}
+.pas-cta .cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn.ol.ciem{color:var(--ink)}
+/* wyprzedaz */
+.uwaga{padding:16px 20px;border-left:3px solid var(--gold);background:var(--sz);color:var(--ink2);font-size:16px;margin-bottom:clamp(28px,3vw,44px)}
+.pr-grid{display:grid;gap:clamp(22px,2vw,32px);grid-template-columns:1fr}
+@media (min-width:640px){.pr-grid{grid-template-columns:1fr 1fr}}
+@media (min-width:1100px){.pr-grid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1600px){.pr-grid{grid-template-columns:repeat(4,1fr)}}
+.pr{margin:0;display:flex;flex-direction:column;border:1px solid var(--line);background:#fff}
+.pr button.zd{display:block;padding:0;border:0;background:var(--line);cursor:zoom-in;aspect-ratio:4/3;overflow:hidden}
+.pr button.zd img{width:100%;height:100%;object-fit:cover}
+.pr-in{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}
+.pr h3{font-size:21px}
+.pr .op{margin-top:6px;color:var(--mut);font-size:15.5px;line-height:1.5}
+.pr .ceny{margin-top:14px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.pr .cena{font:500 24px/1 Lora,Georgia,serif}
+.pr .stara{color:var(--mut);text-decoration:line-through;font-size:16px}
+.pr .info{font-size:13.5px;color:var(--mut);margin-top:4px}
+.pr .dod{margin-top:auto;padding-top:16px}
+.pr .dod button{width:100%;min-height:50px;border:1.5px solid var(--gold);background:transparent;font:500 16px/1.2 Jost,system-ui,sans-serif;cursor:pointer;color:var(--ink)}
+.pr .dod button:hover{background:rgba(200,162,74,.18)}
+.pr .dod button[aria-pressed=true]{background:var(--gold)}
+.rez{margin-top:clamp(40px,5vw,72px);display:grid;gap:clamp(24px,3vw,56px)}
+@media (min-width:1000px){.rez{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.rez-l ul{list-style:none;margin:18px 0 0;padding:0}
+.rez-l li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.rez-l li button{border:0;background:transparent;color:var(--goldd);cursor:pointer;font:500 15px Jost,sans-serif;padding:0 4px}
+.rez-l .pusto{color:var(--mut);margin-top:14px}
+.rbar{position:fixed;right:16px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:45;display:none;align-items:center;gap:10px;min-height:52px;padding:0 20px;background:var(--ink);color:#fff;text-decoration:none;font:500 16px/1 Jost,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.rbar.on{display:inline-flex}
+.rbar b{display:grid;place-items:center;min-width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--ink)}
+@media (min-width:1100px){.rbar{bottom:24px;right:24px}}
+.polityka h2{font-size:clamp(23px,1vw + 18px,30px);margin-top:36px}
+.polityka p,.polityka li{color:var(--ink2);max-width:75ch}
+.polityka p{margin-top:12px}
+.mapa.duza{aspect-ratio:auto;height:clamp(320px,40vw,520px)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": "https://wylinka-podglad.pl/aqualazienka-koncepcja/#salon", "name": "Salon Łazienek Aqua Piaseczno", "alternateName": "Aqua Łazienka", "url": "https://wylinka-podglad.pl/aqualazienka-koncepcja/", "telephone": "+48 501 594 063", "email": "salon@aquapiaseczno.pl", "image": "https://wylinka-podglad.pl/aqualazienka-koncepcja/img/hero-2000.webp", "logo": "https://wylinka-podglad.pl/aqualazienka-koncepcja/img/logo-240.webp", "description": "Salon łazienek w Piasecznie: 500 m² ekspozycji, płytki, gresy, wanny, kabiny, armatura, meble i grzejniki. Bezpłatna wizualizacja 3D łazienki dla klientów salonu. Dostawa w całej Polsce.", "address": {"@type": "PostalAddress", "streetAddress": "ul. Dworcowa 10", "postalCode": "05-500", "addressLocality": "Piaseczno", "addressRegion": "mazowieckie", "addressCountry": "PL"}, "geo": {"@type": "GeoCoordinates", "latitude": 52.0678541, "longitude": 21.0170993}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "15:00"}], "areaServed": ["Piaseczno", "Warszawa", "powiat piaseczyński"], "sameAs": ["https://www.facebook.com/aquapiaseczno/", "https://www.instagram.com/salon.aqua.piaseczno/"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Bezpłatna wizualizacja 3D łazienki"}, "price": "0", "priceCurrency": "PLN"}]}</script></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="kr" viewBox="0 0 22 30"><path d="M11 1.5C11 1.5 2 12.2 2 19.2a9 9 0 0 0 18 0C20 12.2 11 1.5 11 1.5z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M14.5 13.5c-3.6 1.6-6.6 5-6.2 9.2M16.6 18.2c-2.6 1-4.6 3.1-4.8 6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol></svg>
+<a class="skip" href="#tresc" style="position:absolute;left:-9999px">Przejdź do treści</a>
 <header class="hd" id="hd">
  <div class="wrap">
-  <a class="logo" href="#top" aria-label="Aqua Piaseczno - strona główna"><img src="img/logo-240.webp" width="240" height="240" alt="Aqua Piaseczno"></a>
-  <nav class="nav" aria-label="Menu główne">
-   <a href="#galeria">Wizualizacje</a>
-   <a href="#salon">Salon</a>
-   <a href="#oferta">Oferta</a>
-   <a href="#pytania">Pytania</a>
-   <a href="#kontakt">Kontakt</a>
-  </nav>
+  <a class="logo" href="index.html" aria-label="Aqua Piaseczno - strona główna"><img src="img/logo-240.webp" width="240" height="240" alt="Aqua Piaseczno"></a>
+  <nav class="nav" aria-label="Menu główne"><a href="wizualizacje-3d.html">Wizualizacje 3D</a><a href="salon.html">Salon</a><a href="oferta.html">Oferta</a><a href="wyprzedaz.html">Wyprzedaż</a><a href="pytania.html">Pytania</a><a href="kontakt.html">Kontakt</a></nav>
   <a class="btn hd-tel" href="tel:+48501594063">501 594 063</a>
   <button class="burger" id="burger" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mnav"><span></span></button>
  </div>
 </header>
-
 <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu">
  <div class="mnav-top">
-  <a class="logo" href="#top" aria-label="Aqua Piaseczno - strona główna"><img src="img/logo-120.webp" width="120" height="120" alt="Aqua Piaseczno"></a>
+  <a class="logo" href="index.html" aria-label="Aqua Piaseczno - strona główna"><img src="img/logo-120.webp" width="120" height="120" alt="Aqua Piaseczno"></a>
   <button class="mnav-x" id="mnavx" aria-label="Zamknij menu">&times;</button>
  </div>
- <ul>
-  <li><a href="#galeria">Wizualizacje i salon</a></li>
-  <li><a href="#salon">Salon w Piasecznie</a></li>
-  <li><a href="#oferta">Oferta</a></li>
-  <li><a href="#pytania">Pytania i odpowiedzi</a></li>
-  <li><a href="#kontakt">Kontakt i dojazd</a></li>
- </ul>
+ <ul><li><a href="index.html">Strona główna</a></li><li><a href="wizualizacje-3d.html">Wizualizacje 3D</a></li><li><a href="salon.html">Salon w Piasecznie</a></li><li><a href="oferta.html">Oferta</a></li><li><a href="wyprzedaz.html">Wyprzedaż z ekspozycji</a></li><li><a href="pytania.html">Pytania i odpowiedzi</a></li><li><a href="kontakt.html">Kontakt i dojazd</a></li></ul>
  <div class="mnav-bot">
   <a class="btn" href="tel:+48501594063">Zadzwoń: 501 594 063</a>
   <p>ul. Dworcowa 10, Piaseczno · pon.-pt. 9-18, sob. 10-15</p>
  </div>
 </div>
+<main id="tresc">
 
-<main id="top">
 <section class="hero">
  <picture>
   <source media="(max-width:899px)" srcset="img/hero-m-480.webp 480w, img/hero-m-760.webp 760w" sizes="100vw" width="760" height="1013">
@@ -319,61 +409,18 @@ form .btn{margin-top:22px;width:100%}
  <div class="wrap hero-in">
   <h1>Salon łazienek w&nbsp;Piasecznie&nbsp;- tysiąc pomysłów na Twoją łazienkę</h1>
   <p class="lead">500 m² ekspozycji przy ul. Dworcowej 10: płytki, wanny, kabiny, armatura i meble pod jednym dachem. Wizualizację 3D Twojej łazienki przygotujemy gratis.</p>
-  <a class="btn" href="#kontakt">Umów bezpłatną wizualizację <svg aria-hidden="true"><use href="#kr"/></svg></a>
+  <a class="btn" href="kontakt.html#form">Umów bezpłatną wizualizację <svg aria-hidden="true"><use href="#kr"/></svg></a>
   <p class="info">Tel. <a href="tel:+48501594063">501 594 063</a> · pon.-pt. 9-18, sob. 10-15</p>
  </div>
 </section>
 
-<section class="sec" id="galeria">
- <div class="wrap">
-  <div class="sec-h">
-   <svg class="drop" aria-hidden="true"><use href="#kr"/></svg>
-   <h2>Zobacz łazienkę, zanim zaczniesz remont</h2>
-   <p>Wizualizacja 3D pozwala ocenić zestawienie płytek, ceramiki i mebli jeszcze przed remontem i porównać kilka wariantów. Przesuń zdjęcia palcem albo myszką, kliknij, żeby powiększyć.</p>
-  </div>
- </div>
- <div class="gal">
-  <div class="gal-top"><div><h3>Wizualizacje 3D</h3><p>Projekty przygotowane dla naszych klientów</p></div><div class="arr"><button aria-label="Przewiń w lewo" data-s="-1"></button><button aria-label="Przewiń w prawo" data-s="1"></button></div></div>
-  <div class="strip" data-g="w">
-   <figure><button data-big="img/w1-big.webp"><img src="img/w1-480.webp" srcset="img/w1-480.webp 480w, img/w1-800.webp 800w" sizes="(min-width:1700px) 24vw, (min-width:1280px) 32vw, (min-width:1000px) 40vw, (min-width:700px) 60vw, 86vw" width="800" height="600" alt="Wizualizacja 3D: Zielona zabudowa, złota armatura i okrągłe lustro" loading="lazy" decoding="async"></button></figure>
-   <figure><button data-big="img/w2-big.webp"><img src="img/w2-480.webp" srcset="img/w2-480.webp 480w, img/w2-800.webp 800w" sizes="(min-width:1700px) 24vw, (min-width:1280px) 32vw, (min-width:1000px) 40vw, (min-width:700px) 60vw, 86vw" width="800" height="600" alt="Wizualizacja 3D: Łazienka na poddaszu z oknem dachowym i wanną" loading="lazy" decoding="async"></button></figure>
-   <figure><button data-big="img/w3-big.webp"><img src="img/w3-480.webp" srcset="img/w3-480.webp 480w, img/w3-800.webp 800w" sizes="(min-width:1700px) 24vw, (min-width:1280px) 32vw, (min-width:1000px) 40vw, (min-width:700px) 60vw, 86vw" width="800" height="600" alt="Wizualizacja 3D: Drewno, złote dodatki i wanna wolnostojąca" loading="lazy" decoding="async"></button></figure>
-   <figure><button data-big="img/w4-big.webp"><img src="img/w4-480.webp" srcset="img/w4-480.webp 480w, img/w4-800.webp 800w" sizes="(min-width:1700px) 24vw, (min-width:1280px) 32vw, (min-width:1000px) 40vw, (min-width:700px) 60vw, 86vw" width="800" height="600" alt="Wizualizacja 3D: Niebieski marmur na ścianie i umywalka nablatowa" loading="lazy" decoding="async"></button></figure>
-   <figure><button data-big="img/w5-big.webp"><img src="img/w5-480.webp" srcset="img/w5-480.webp 480w, img/w5-800.webp 800w" sizes="(min-width:1700px) 24vw, (min-width:1280px) 32vw, (min-width:1000px) 40vw, (min-width:700px) 60vw, 86vw" width="800" height="600" alt="Wizualizacja 3D: Zielone panele ścienne i płytki we wzory" loading="lazy" decoding="async"></button></figure>
-   <figure><button data-big="img/w6-big.webp"><img src="img/w6-480.webp" srcset="img/w6-480.webp 480w, img/w6-800.webp 800w" sizes="(min-width:1700px) 24vw, (min-width:1280px) 32vw, (min-width:1000px) 40vw, (min-width:700px) 60vw, 86vw" width="800" height="600" alt="Wizualizacja 3D: Poddasze z wanną wolnostojącą i drewnianym blatem" loading="lazy" decoding="async"></button></figure>
-   <figure><button data-big="img/w7-big.webp"><img src="img/w7-480.webp" srcset="img/w7-480.webp 480w, img/w7-800.webp 800w" sizes="(min-width:1700px) 24vw, (min-width:1280px) 32vw, (min-width:1000px) 40vw, (min-width:700px) 60vw, 86vw" width="800" height="600" alt="Wizualizacja 3D: Drewniany blat, okrągłe lustro i kabina walk-in" loading="lazy" decoding="async"></button></figure>
-   <figure><button data-big="img/w8-big.webp"><img src="img/w8-480.webp" srcset="img/w8-480.webp 480w, img/w8-800.webp 800w" sizes="(min-width:1700px) 24vw, (min-width:1280px) 32vw, (min-width:1000px) 40vw, (min-width:700px) 60vw, 86vw" width="800" height="600" alt="Wizualizacja 3D: Zielona ściana z płytek i złote dodatki" loading="lazy" decoding="async"></button></figure>
-   <figure><button data-big="img/w9-big.webp"><img src="img/w9-480.webp" srcset="img/w9-480.webp 480w, img/w9-800.webp 800w" sizes="(min-width:1700px) 24vw, (min-width:1280px) 32vw, (min-width:1000px) 40vw, (min-width:700px) 60vw, 86vw" width="800" height="600" alt="Wizualizacja 3D: Wanna wolnostojąca przy oknie i drewniane szafki" loading="lazy" decoding="async"></button></figure>
-   <figure><button data-big="img/w10-big.webp"><img src="img/w10-480.webp" srcset="img/w10-480.webp 480w, img/w10-800.webp 800w" sizes="(min-width:1700px) 24vw, (min-width:1280px) 32vw, (min-width:1000px) 40vw, (min-width:700px) 60vw, 86vw" width="800" height="600" alt="Wizualizacja 3D: Granatowa ściana na poddaszu i wanna wolnostojąca" loading="lazy" decoding="async"></button></figure>
-   <figure><button data-big="img/w11-big.webp"><img src="img/w11-480.webp" srcset="img/w11-480.webp 480w, img/w11-800.webp 800w" sizes="(min-width:1700px) 24vw, (min-width:1280px) 32vw, (min-width:1000px) 40vw, (min-width:700px) 60vw, 86vw" width="800" height="600" alt="Wizualizacja 3D: Czarny marmur, drewno i złota armatura" loading="lazy" decoding="async"></button></figure>
-   <figure><button data-big="img/w12-big.webp"><img src="img/w12-480.webp" srcset="img/w12-480.webp 480w, img/w12-800.webp 800w" sizes="(min-width:1700px) 24vw, (min-width:1280px) 32vw, (min-width:1000px) 40vw, (min-width:700px) 60vw, 86vw" width="800" height="600" alt="Wizualizacja 3D: Ciepłe drewno, czarne dodatki i wanna przy oknie" loading="lazy" decoding="async"></button></figure>
-   <figure><button data-big="img/w13-big.webp"><img src="img/w13-480.webp" srcset="img/w13-480.webp 480w, img/w13-800.webp 800w" sizes="(min-width:1700px) 24vw, (min-width:1280px) 32vw, (min-width:1000px) 40vw, (min-width:700px) 60vw, 86vw" width="800" height="600" alt="Wizualizacja 3D: Lastryko, wanna i okrągłe lustro" loading="lazy" decoding="async"></button></figure>
-   <figure><button data-big="img/w14-big.webp"><img src="img/w14-480.webp" srcset="img/w14-480.webp 480w, img/w14-800.webp 800w" sizes="(min-width:1700px) 24vw, (min-width:1280px) 32vw, (min-width:1000px) 40vw, (min-width:700px) 60vw, 86vw" width="800" height="600" alt="Wizualizacja 3D: Biała łazienka z wanną wolnostojącą i oknem" loading="lazy" decoding="async"></button></figure>
-  </div>
- </div>
- <div class="gal">
-  <div class="gal-top"><div><h3>Ekspozycja w salonie</h3><p>Tak wygląda salon przy Dworcowej 10</p></div><div class="arr"><button aria-label="Przewiń w lewo" data-s="-1"></button><button aria-label="Przewiń w prawo" data-s="1"></button></div></div>
-  <div class="strip pion" data-g="s">
-   <figure><button data-big="img/s1-big.webp"><img src="img/s1-360.webp" srcset="img/s1-360.webp 360w, img/s1-600.webp 600w" sizes="(min-width:1700px) 16vw, (min-width:1280px) 19vw, (min-width:1000px) 27vw, (min-width:700px) 38vw, 70vw" width="600" height="800" alt="Salon Aqua: Podświetlana zabudowa z lustrem na ekspozycji" loading="lazy" decoding="async"></button></figure>
-   <figure><button data-big="img/s2-big.webp"><img src="img/s2-360.webp" srcset="img/s2-360.webp 360w, img/s2-600.webp 600w" sizes="(min-width:1700px) 16vw, (min-width:1280px) 19vw, (min-width:1000px) 27vw, (min-width:700px) 38vw, 70vw" width="600" height="800" alt="Salon Aqua: Wanna z marmurem i złotą baterią" loading="lazy" decoding="async"></button></figure>
-   <figure><button data-big="img/s3-big.webp"><img src="img/s3-360.webp" srcset="img/s3-360.webp 360w, img/s3-600.webp 600w" sizes="(min-width:1700px) 16vw, (min-width:1280px) 19vw, (min-width:1000px) 27vw, (min-width:700px) 38vw, 70vw" width="600" height="800" alt="Salon Aqua: Zielona wanna wolnostojąca przy stojakach z płytkami" loading="lazy" decoding="async"></button></figure>
-   <figure><button data-big="img/s4-big.webp"><img src="img/s4-360.webp" srcset="img/s4-360.webp 360w, img/s4-600.webp 600w" sizes="(min-width:1700px) 16vw, (min-width:1280px) 19vw, (min-width:1000px) 27vw, (min-width:700px) 38vw, 70vw" width="600" height="800" alt="Salon Aqua: Stojaki z płytkami Tubądzin" loading="lazy" decoding="async"></button></figure>
-   <figure><button data-big="img/s5-big.webp"><img src="img/s5-360.webp" srcset="img/s5-360.webp 360w, img/s5-600.webp 600w" sizes="(min-width:1700px) 16vw, (min-width:1280px) 19vw, (min-width:1000px) 27vw, (min-width:700px) 38vw, 70vw" width="600" height="800" alt="Salon Aqua: Wanna wolnostojąca na drewnianej podłodze" loading="lazy" decoding="async"></button></figure>
-   <figure><button data-big="img/s6-big.webp"><img src="img/s6-360.webp" srcset="img/s6-360.webp 360w, img/s6-600.webp 600w" sizes="(min-width:1700px) 16vw, (min-width:1280px) 19vw, (min-width:1000px) 27vw, (min-width:700px) 38vw, 70vw" width="600" height="800" alt="Salon Aqua: Łazienka z łukowym przejściem i wanną" loading="lazy" decoding="async"></button></figure>
-   <figure><button data-big="img/s7-big.webp"><img src="img/s7-360.webp" srcset="img/s7-360.webp 360w, img/s7-600.webp 600w" sizes="(min-width:1700px) 16vw, (min-width:1280px) 19vw, (min-width:1000px) 27vw, (min-width:700px) 38vw, 70vw" width="600" height="800" alt="Salon Aqua: Kolorowe umywalki nablatowe" loading="lazy" decoding="async"></button></figure>
-   <figure><button data-big="img/s8-big.webp"><img src="img/s8-360.webp" srcset="img/s8-360.webp 360w, img/s8-600.webp 600w" sizes="(min-width:1700px) 16vw, (min-width:1280px) 19vw, (min-width:1000px) 27vw, (min-width:700px) 38vw, 70vw" width="600" height="800" alt="Salon Aqua: Drewniana ściana, okrągłe lustro i wanna" loading="lazy" decoding="async"></button></figure>
-   <figure><button data-big="img/s9-big.webp"><img src="img/s9-360.webp" srcset="img/s9-360.webp 360w, img/s9-600.webp 600w" sizes="(min-width:1700px) 16vw, (min-width:1280px) 19vw, (min-width:1000px) 27vw, (min-width:700px) 38vw, 70vw" width="600" height="800" alt="Salon Aqua: Wanna przy marmurowej ścianie" loading="lazy" decoding="async"></button></figure>
-   <figure><button data-big="img/s10-big.webp"><img src="img/s10-360.webp" srcset="img/s10-360.webp 360w, img/s10-600.webp 600w" sizes="(min-width:1700px) 16vw, (min-width:1280px) 19vw, (min-width:1000px) 27vw, (min-width:700px) 38vw, 70vw" width="600" height="800" alt="Salon Aqua: Kabina z marmurem i czarną armaturą" loading="lazy" decoding="async"></button></figure>
-   <figure><button data-big="img/s11-big.webp"><img src="img/s11-360.webp" srcset="img/s11-360.webp 360w, img/s11-600.webp 600w" sizes="(min-width:1700px) 16vw, (min-width:1280px) 19vw, (min-width:1000px) 27vw, (min-width:700px) 38vw, 70vw" width="600" height="800" alt="Salon Aqua: Kabina prysznicowa ze szkła na ekspozycji" loading="lazy" decoding="async"></button></figure>
-   <figure><button data-big="img/s12-big.webp"><img src="img/s12-360.webp" srcset="img/s12-360.webp 360w, img/s12-600.webp 600w" sizes="(min-width:1700px) 16vw, (min-width:1280px) 19vw, (min-width:1000px) 27vw, (min-width:700px) 38vw, 70vw" width="600" height="800" alt="Salon Aqua: Wanna i ciemna ściana z lustrem" loading="lazy" decoding="async"></button></figure>
-  </div>
- </div>
- <div class="gal-note">
-  <p>Wizualizację wykonujemy dla klientów salonu bezpłatnie. Przyjdź do salonu albo zostaw kontakt, a doradca oddzwoni.</p>
-  <a class="btn" href="#kontakt">Chcę wizualizację 3D</a>
- </div>
-</section>
 
+<section class="sec" id="galeria">
+ <div class="wrap"><div class="sec-h"><svg class="drop" aria-hidden="true"><use href="#kr"/></svg><h2>Zobacz łazienkę, zanim zaczniesz remont</h2><p>Wizualizacja 3D pozwala ocenić zestawienie płytek, ceramiki i mebli jeszcze przed remontem i porównać kilka wariantów. Przesuń zdjęcia palcem albo myszką, kliknij, żeby powiększyć.</p></div></div>
+ <div class="gal"><div class="gal-top"><div><h3>Wizualizacje 3D</h3><p>Projekty przygotowane dla naszych klientów</p></div><div class="arr"><button aria-label="Przewiń w lewo" data-s="-1"></button><button aria-label="Przewiń w prawo" data-s="1"></button></div></div><div class="strip" data-g="w"><figure><button data-big="img/w1-big.webp"><img src="img/w1-480.webp" srcset="img/w1-480.webp 480w, img/w1-800.webp 800w" sizes="(min-width:1700px) 24vw, (min-width:1280px) 32vw, (min-width:1000px) 40vw, (min-width:700px) 60vw, 86vw" width="800" height="600" alt="Wizualizacja 3D: Zielona zabudowa, złota armatura i okrągłe lustro" loading="lazy" decoding="async"></button></figure><figure><button data-big="img/w2-big.webp"><img src="img/w2-480.webp" srcset="img/w2-480.webp 480w, img/w2-800.webp 800w" sizes="(min-width:1700px) 24vw, (min-width:1280px) 32vw, (min-width:1000px) 40vw, (min-width:700px) 60vw, 86vw" width="800" height="600" alt="Wizualizacja 3D: Łazienka na poddaszu z oknem dachowym i wanną" loading="lazy" decoding="async"></button></figure><figure><button data-big="img/w3-big.webp"><img src="img/w3-480.webp" srcset="img/w3-480.webp 480w, img/w3-800.webp 800w" sizes="(min-width:1700px) 24vw, (min-width:1280px) 32vw, (min-width:1000px) 40vw, (min-width:700px) 60vw, 86vw" width="800" height="600" alt="Wizualizacja 3D: Drewno, złote dodatki i wanna wolnostojąca" loading="lazy" decoding="async"></button></figure><figure><button data-big="img/w4-big.webp"><img src="img/w4-480.webp" srcset="img/w4-480.webp 480w, img/w4-800.webp 800w" sizes="(min-width:1700px) 24vw, (min-width:1280px) 32vw, (min-width:1000px) 40vw, (min-width:700px) 60vw, 86vw" width="800" height="600" alt="Wizualizacja 3D: Niebieski marmur na ścianie i umywalka nablatowa" loading="lazy" decoding="async"></button></figure><figure><button data-big="img/w5-big.webp"><img src="img/w5-480.webp" srcset="img/w5-480.webp 480w, img/w5-800.webp 800w" sizes="(min-width:1700px) 24vw, (min-width:1280px) 32vw, (min-width:1000px) 40vw, (min-width:700px) 60vw, 86vw" width="800" height="600" alt="Wizualizacja 3D: Zielone panele ścienne i płytki we wzory" loading="lazy" decoding="async"></button></figure><figure><button data-big="img/w6-big.webp"><img src="img/w6-480.webp" srcset="img/w6-480.webp 480w, img/w6-800.webp 800w" sizes="(min-width:1700px) 24vw, (min-width:1280px) 32vw, (min-width:1000px) 40vw, (min-width:700px) 60vw, 86vw" width="800" height="600" alt="Wizualizacja 3D: Poddasze z wanną wolnostojącą i drewnianym blatem" loading="lazy" decoding="async"></button></figure><figure><button data-big="img/w7-big.webp"><img src="img/w7-480.webp" srcset="img/w7-480.webp 480w, img/w7-800.webp 800w" sizes="(min-width:1700px) 24vw, (min-width:1280px) 32vw, (min-width:1000px) 40vw, (min-width:700px) 60vw, 86vw" width="800" height="600" alt="Wizualizacja 3D: Drewniany blat, okrągłe lustro i kabina walk-in" loading="lazy" decoding="async"></button></figure><figure><button data-big="img/w8-big.webp"><img src="img/w8-480.webp" srcset="img/w8-480.webp 480w, img/w8-800.webp 800w" sizes="(min-width:1700px) 24vw, (min-width:1280px) 32vw, (min-width:1000px) 40vw, (min-width:700px) 60vw, 86vw" width="800" height="600" alt="Wizualizacja 3D: Zielona ściana z płytek i złote dodatki" loading="lazy" decoding="async"></button></figure></div></div>
+ <div class="gal"><div class="gal-top"><div><h3>Ekspozycja w salonie</h3><p>Tak wygląda salon przy Dworcowej 10</p></div><div class="arr"><button aria-label="Przewiń w lewo" data-s="-1"></button><button aria-label="Przewiń w prawo" data-s="1"></button></div></div><div class="strip pion" data-g="s"><figure><button data-big="img/s1-big.webp"><img src="img/s1-360.webp" srcset="img/s1-360.webp 360w, img/s1-600.webp 600w" sizes="(min-width:1700px) 16vw, (min-width:1280px) 19vw, (min-width:1000px) 27vw, (min-width:700px) 38vw, 70vw" width="600" height="800" alt="Salon Aqua: Podświetlana zabudowa z lustrem na ekspozycji" loading="lazy" decoding="async"></button></figure><figure><button data-big="img/s2-big.webp"><img src="img/s2-360.webp" srcset="img/s2-360.webp 360w, img/s2-600.webp 600w" sizes="(min-width:1700px) 16vw, (min-width:1280px) 19vw, (min-width:1000px) 27vw, (min-width:700px) 38vw, 70vw" width="600" height="800" alt="Salon Aqua: Wanna z marmurem i złotą baterią" loading="lazy" decoding="async"></button></figure><figure><button data-big="img/s3-big.webp"><img src="img/s3-360.webp" srcset="img/s3-360.webp 360w, img/s3-600.webp 600w" sizes="(min-width:1700px) 16vw, (min-width:1280px) 19vw, (min-width:1000px) 27vw, (min-width:700px) 38vw, 70vw" width="600" height="800" alt="Salon Aqua: Zielona wanna wolnostojąca przy stojakach z płytkami" loading="lazy" decoding="async"></button></figure><figure><button data-big="img/s4-big.webp"><img src="img/s4-360.webp" srcset="img/s4-360.webp 360w, img/s4-600.webp 600w" sizes="(min-width:1700px) 16vw, (min-width:1280px) 19vw, (min-width:1000px) 27vw, (min-width:700px) 38vw, 70vw" width="600" height="800" alt="Salon Aqua: Stojaki z płytkami Tubądzin" loading="lazy" decoding="async"></button></figure><figure><button data-big="img/s5-big.webp"><img src="img/s5-360.webp" srcset="img/s5-360.webp 360w, img/s5-600.webp 600w" sizes="(min-width:1700px) 16vw, (min-width:1280px) 19vw, (min-width:1000px) 27vw, (min-width:700px) 38vw, 70vw" width="600" height="800" alt="Salon Aqua: Wanna wolnostojąca na drewnianej podłodze" loading="lazy" decoding="async"></button></figure><figure><button data-big="img/s6-big.webp"><img src="img/s6-360.webp" srcset="img/s6-360.webp 360w, img/s6-600.webp 600w" sizes="(min-width:1700px) 16vw, (min-width:1280px) 19vw, (min-width:1000px) 27vw, (min-width:700px) 38vw, 70vw" width="600" height="800" alt="Salon Aqua: Łazienka z łukowym przejściem i wanną" loading="lazy" decoding="async"></button></figure><figure><button data-big="img/s7-big.webp"><img src="img/s7-360.webp" srcset="img/s7-360.webp 360w, img/s7-600.webp 600w" sizes="(min-width:1700px) 16vw, (min-width:1280px) 19vw, (min-width:1000px) 27vw, (min-width:700px) 38vw, 70vw" width="600" height="800" alt="Salon Aqua: Kolorowe umywalki nablatowe" loading="lazy" decoding="async"></button></figure><figure><button data-big="img/s8-big.webp"><img src="img/s8-360.webp" srcset="img/s8-360.webp 360w, img/s8-600.webp 600w" sizes="(min-width:1700px) 16vw, (min-width:1280px) 19vw, (min-width:1000px) 27vw, (min-width:700px) 38vw, 70vw" width="600" height="800" alt="Salon Aqua: Drewniana ściana, okrągłe lustro i wanna" loading="lazy" decoding="async"></button></figure><figure><button data-big="img/s9-big.webp"><img src="img/s9-360.webp" srcset="img/s9-360.webp 360w, img/s9-600.webp 600w" sizes="(min-width:1700px) 16vw, (min-width:1280px) 19vw, (min-width:1000px) 27vw, (min-width:700px) 38vw, 70vw" width="600" height="800" alt="Salon Aqua: Wanna przy marmurowej ścianie" loading="lazy" decoding="async"></button></figure><figure><button data-big="img/s10-big.webp"><img src="img/s10-360.webp" srcset="img/s10-360.webp 360w, img/s10-600.webp 600w" sizes="(min-width:1700px) 16vw, (min-width:1280px) 19vw, (min-width:1000px) 27vw, (min-width:700px) 38vw, 70vw" width="600" height="800" alt="Salon Aqua: Kabina z marmurem i czarną armaturą" loading="lazy" decoding="async"></button></figure><figure><button data-big="img/s11-big.webp"><img src="img/s11-360.webp" srcset="img/s11-360.webp 360w, img/s11-600.webp 600w" sizes="(min-width:1700px) 16vw, (min-width:1280px) 19vw, (min-width:1000px) 27vw, (min-width:700px) 38vw, 70vw" width="600" height="800" alt="Salon Aqua: Kabina prysznicowa ze szkła na ekspozycji" loading="lazy" decoding="async"></button></figure><figure><button data-big="img/s12-big.webp"><img src="img/s12-360.webp" srcset="img/s12-360.webp 360w, img/s12-600.webp 600w" sizes="(min-width:1700px) 16vw, (min-width:1280px) 19vw, (min-width:1000px) 27vw, (min-width:700px) 38vw, 70vw" width="600" height="800" alt="Salon Aqua: Wanna i ciemna ściana z lustrem" loading="lazy" decoding="async"></button></figure></div></div>
+ <div class="gal-note"><p>Wizualizację wykonujemy dla klientów salonu bezpłatnie. Zobacz wszystkie projekty albo zostaw kontakt, a doradca oddzwoni.</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="wizualizacje-3d.html">Wszystkie wizualizacje</a><a class="btn ol ciem" href="kontakt.html#form">Chcę wizualizację 3D</a></div></div>
+</section>
 <section class="salon" id="salon">
  <div class="wrap">
   <div class="sl-g">
@@ -390,11 +437,12 @@ form .btn{margin-top:22px;width:100%}
      <li><b>Dostawa w całej Polsce</b><span>szczegóły ustalisz z handlowcem</span></li>
     </ul>
     <div class="sl-cta">
-     <a class="btn" href="#kontakt">Jak do nas trafić</a>
+     <a class="btn" href="kontakt.html">Jak do nas trafić</a>
      <a class="btn ol" href="https://www.google.com/maps/uv?pb=!1s0x47192e163abaad23%3A0x590d158bde87ede4!3m1!7e115!4s%2Fmaps%2Fplace%2Faqua%2Blazienka%2F%4052.0678541%2C21.0170993%2C3a%2C75y%2C75.57h%2C90t%2Fdata%3D*213m4*211e1*213m2*211sKsALFbO5ssMVXeAgWrpHKA*212e0*214m2*213m1*211s0x47192e163abaad23%3A0x590d158bde87ede4!5saqua%20lazienka!15sCgIgAQ&amp;imagekey=!1e10!2sAF1QipOdYFu-rc0R6_fSeukd-NKMhyiO4LO_j7V5qTbf&amp;hl=pl" target="_blank" rel="noopener">Zobacz salon 360°</a>
     </div>
    </div>
   </div>
+  <a class="lnk" href="salon.html">Więcej o salonie</a>
   <h3 class="opinie-h">Co mówią klienci</h3>
   <div class="opinie">
    <figure><blockquote>Ogromny wybór, piękne i różnorodne aranżacje na miejscu, profesjonalni i cierpliwi doradcy.</blockquote><figcaption>Magda P.</figcaption></figure>
@@ -403,107 +451,51 @@ form .btn{margin-top:22px;width:100%}
   </div>
  </div>
 </section>
-
 <section class="sec" id="oferta">
  <div class="wrap">
-  <div class="sec-h">
-   <svg class="drop" aria-hidden="true"><use href="#kr"/></svg>
-   <h2>Wszystko do łazienki pod jednym dachem</h2>
-   <p>Od płytek po lustro i grzejnik. Dużą część zobaczysz w salonie w gotowych aranżacjach łazienek.</p>
-  </div>
-  <div class="of-grid">
-   <figure class="of"><div class="ph"><img src="img/of-plytki-400.webp" srcset="img/of-plytki-400.webp 400w, img/of-plytki-640.webp 640w" sizes="(min-width:1500px) 15vw, (min-width:1000px) 30vw, 46vw" width="640" height="800" alt="Stojaki z płytkami Tubądzin w salonie Aqua" loading="lazy" decoding="async"></div><h3>Płytki i gresy</h3><p>Glazura i gresy do łazienki, m.in. Tubądzin.</p></figure>
-   <figure class="of"><div class="ph"><img src="img/of-wanny-400.webp" srcset="img/of-wanny-400.webp 400w, img/of-wanny-640.webp 640w" sizes="(min-width:1500px) 15vw, (min-width:1000px) 30vw, 46vw" width="640" height="800" alt="Wanna wolnostojąca na ekspozycji w salonie" loading="lazy" decoding="async"></div><h3>Wanny</h3><p>Wolnostojące i do zabudowy.</p></figure>
-   <figure class="of"><div class="ph"><img src="img/of-kabiny-400.webp" srcset="img/of-kabiny-400.webp 400w, img/of-kabiny-640.webp 640w" sizes="(min-width:1500px) 15vw, (min-width:1000px) 30vw, 46vw" width="640" height="800" alt="Kabina prysznicowa ze szklanymi drzwiami na ekspozycji" loading="lazy" decoding="async"></div><h3>Kabiny prysznicowe</h3><p>Kabiny, także parowe, m.in. Radaway.</p></figure>
-   <figure class="of"><div class="ph"><img src="img/of-ceramika-400.webp" srcset="img/of-ceramika-400.webp 400w, img/of-ceramika-640.webp 640w" sizes="(min-width:1500px) 15vw, (min-width:1000px) 30vw, 46vw" width="640" height="800" alt="Kolorowe umywalki nablatowe na ekspozycji" loading="lazy" decoding="async"></div><h3>Ceramika i baterie</h3><p>Umywalki, miski WC, armatura.</p></figure>
-   <figure class="of"><div class="ph"><img src="img/of-meble-400.webp" srcset="img/of-meble-400.webp 400w, img/of-meble-640.webp 640w" sizes="(min-width:1500px) 15vw, (min-width:1000px) 30vw, 46vw" width="640" height="800" alt="Szafka z umywalką i podświetlanym lustrem" loading="lazy" decoding="async"></div><h3>Meble i lustra</h3><p>Szafki, blaty, lustra z podświetleniem.</p></figure>
-   <figure class="of"><div class="ph"><img src="img/of-grzejniki-400.webp" srcset="img/of-grzejniki-400.webp 400w, img/of-grzejniki-640.webp 640w" sizes="(min-width:1500px) 15vw, (min-width:1000px) 30vw, 46vw" width="640" height="800" alt="Czarny grzejnik łazienkowy w wizualizacji łazienki" loading="lazy" decoding="async"></div><h3>Grzejniki i akcesoria</h3><p>Także środki czystości z nanosrebrem.</p></figure>
-  </div>
+  <div class="sec-h"><svg class="drop" aria-hidden="true"><use href="#kr"/></svg><h2>Wszystko do łazienki pod jednym dachem</h2><p>Od płytek po lustro i grzejnik. Dużą część zobaczysz w salonie w gotowych aranżacjach łazienek. Kliknij grupę, żeby zobaczyć szczegóły.</p></div>
+  <div class="of-grid"><figure class="of"><a href="oferta-plytki-i-gresy.html"><div class="ph"><img src="img/of-plytki-400.webp" srcset="img/of-plytki-400.webp 400w, img/of-plytki-640.webp 640w" sizes="(min-width:1500px) 15vw, (min-width:1000px) 30vw, 46vw" width="640" height="800" alt="Stojaki z płytkami Tubądzin w salonie Aqua" loading="lazy" decoding="async"></div><h3>Płytki i gresy</h3><p>Glazura i gresy do łazienki, m.in. Tubądzin.</p><span class="wiecej">Zobacz</span></a></figure><figure class="of"><a href="oferta-ceramika.html"><div class="ph"><img src="img/of-ceramika-400.webp" srcset="img/of-ceramika-400.webp 400w, img/of-ceramika-640.webp 640w" sizes="(min-width:1500px) 15vw, (min-width:1000px) 30vw, 46vw" width="640" height="800" alt="Kolorowe umywalki nablatowe na ekspozycji" loading="lazy" decoding="async"></div><h3>Ceramika łazienkowa</h3><p>Umywalki, miski WC, bidety.</p><span class="wiecej">Zobacz</span></a></figure><figure class="of"><a href="oferta-wanny.html"><div class="ph"><img src="img/of-wanny-400.webp" srcset="img/of-wanny-400.webp 400w, img/of-wanny-640.webp 640w" sizes="(min-width:1500px) 15vw, (min-width:1000px) 30vw, 46vw" width="640" height="800" alt="Wanna wolnostojąca na ekspozycji w salonie" loading="lazy" decoding="async"></div><h3>Wanny</h3><p>Wolnostojące i do zabudowy.</p><span class="wiecej">Zobacz</span></a></figure><figure class="of"><a href="oferta-kabiny-prysznicowe.html"><div class="ph"><img src="img/of-kabiny-400.webp" srcset="img/of-kabiny-400.webp 400w, img/of-kabiny-640.webp 640w" sizes="(min-width:1500px) 15vw, (min-width:1000px) 30vw, 46vw" width="640" height="800" alt="Kabina prysznicowa ze szklanymi drzwiami na ekspozycji" loading="lazy" decoding="async"></div><h3>Kabiny prysznicowe</h3><p>Kabiny, także parowe, m.in. Radaway.</p><span class="wiecej">Zobacz</span></a></figure><figure class="of"><a href="oferta-baterie.html"><div class="ph"><img src="img/s2-600.webp" srcset="img/s2-360.webp 360w, img/s2-600.webp 600w, img/s2-big.webp 1000w" sizes="(min-width:1500px) 15vw, (min-width:1000px) 30vw, 46vw" width="600" height="800" alt="Wanna z marmurem i złotą baterią" loading="lazy" decoding="async"></div><h3>Baterie łazienkowe</h3><p>Umywalkowe, wannowe, podtynkowe.</p><span class="wiecej">Zobacz</span></a></figure><figure class="of"><a href="oferta-meble-i-lustra.html"><div class="ph"><img src="img/of-meble-400.webp" srcset="img/of-meble-400.webp 400w, img/of-meble-640.webp 640w" sizes="(min-width:1500px) 15vw, (min-width:1000px) 30vw, 46vw" width="640" height="800" alt="Szafka z umywalką i podświetlanym lustrem" loading="lazy" decoding="async"></div><h3>Meble i lustra</h3><p>Szafki, blaty, lustra z podświetleniem.</p><span class="wiecej">Zobacz</span></a></figure></div>
+  <a class="lnk" href="oferta.html">Cała oferta: także grzejniki, akcesoria, elewacja i tarasy</a>
+ </div>
+</section>
+<section class="sec sz">
+ <div class="wrap">
   <div class="poza">
-   <div class="ph"><img src="img/of-tarasy-400.webp" srcset="img/of-tarasy-400.webp 400w, img/of-tarasy-640.webp 640w" sizes="260px" width="640" height="800" alt="Ekspozycja płytek tarasowych Zoya przed salonem" loading="lazy" decoding="async"></div>
+   <div class="ph"><img src="img/s3-600.webp" srcset="img/s3-360.webp 360w, img/s3-600.webp 600w" sizes="(min-width:900px) 260px, 92vw" width="600" height="800" alt="Zielona wanna wolnostojąca na ekspozycji salonu" loading="lazy" decoding="async"></div>
    <div>
-    <h3>Nie tylko łazienka</h3>
-    <p>Wykańczasz cały dom? W salonie znajdziesz też materiały do innych pomieszczeń i na zewnątrz, z ekspozycją płytek tarasowych przed wejściem.</p>
-    <ul><li>panele winylowe</li><li>sztukateria i listwy przypodłogowe</li><li>deski elewacyjne i tarasowe</li><li>płytki tarasowe Zoya</li><li>drzwi</li></ul>
+    <h3>Wyprzedaż z ekspozycji</h3>
+    <p>Wymieniamy aranżacje w salonie dwa razy w roku. Wanny, kabiny, meble i baterie z ekspozycji sprzedajemy wtedy taniej. Zaznacz produkty, które Cię interesują, a salon oddzwoni i potwierdzi rezerwację.</p>
+    <a class="btn" style="margin-top:20px" href="wyprzedaz.html">Zobacz wyprzedaż</a>
    </div>
   </div>
  </div>
 </section>
-
-<section class="sec sz" id="pytania">
+<section class="sec" id="pytania">
  <div class="wrap faq-g">
-  <div class="sec-h">
-   <svg class="drop" aria-hidden="true"><use href="#kr"/></svg>
-   <h2>Krótkie pytania, krótkie odpowiedzi</h2>
-   <p>Nie znalazłeś odpowiedzi? Zadzwoń: <a href="tel:+48501594063" style="color:var(--ink);font-weight:500">501 594 063</a>.</p>
-  </div>
-  <div class="faq">
-   <details open><summary>Ile kosztuje wizualizacja 3D łazienki?<i aria-hidden="true"></i></summary><p>Nic. Dla klientów salonu wykonujemy wizualizację 3D gratis.</p></details>
-   <details><summary>Kto przygotowuje projekt?<i aria-hidden="true"></i></summary><p>Nasi architekci i doradcy w salonie. Pomogą też dobrać płytki, ceramikę i meble do stylu wnętrza i budżetu.</p></details>
-   <details><summary>Czy mogę zobaczyć płytki na żywo?<i aria-hidden="true"></i></summary><p>Tak. Na 500 m² ekspozycji są gotowe aranżacje łazienek, stojaki z płytkami, wanny, kabiny i meble.</p></details>
-   <details><summary>Czy dowozicie towar?<i aria-hidden="true"></i></summary><p>Tak, dostarczamy zamówiony towar na terenie całej Polski. Szczegóły ustalisz z naszym handlowcem.</p></details>
-   <details><summary>Kiedy salon jest otwarty?<i aria-hidden="true"></i></summary><p>Od poniedziałku do piątku 9:00-18:00, w soboty 10:00-15:00.</p></details>
-   <details><summary>Gdzie jest salon?<i aria-hidden="true"></i></summary><p>Piaseczno, ul. Dworcowa 10. Przyjeżdżają do nas klienci z Piaseczna, Warszawy i okolic.</p></details>
-   <details><summary>Czy kupię u was coś poza łazienką?<i aria-hidden="true"></i></summary><p>Tak: panele winylowe, sztukaterię, listwy przypodłogowe, deski elewacyjne i tarasowe, płytki tarasowe oraz drzwi.</p></details>
-  </div>
+  <div class="sec-h"><svg class="drop" aria-hidden="true"><use href="#kr"/></svg><h2>Krótkie pytania, krótkie odpowiedzi</h2><p>Nie znalazłeś odpowiedzi? Zadzwoń: <a href="tel:+48501594063" style="color:var(--ink);font-weight:500">501 594 063</a>.</p><a class="lnk" href="pytania.html">Wszystkie pytania</a></div>
+  <div class="faq"><details open><summary>Ile kosztuje wizualizacja 3D łazienki?<i aria-hidden="true"></i></summary><p>Nic. Dla klientów salonu wykonujemy wizualizację 3D gratis.</p></details><details><summary>Kto przygotowuje projekt?<i aria-hidden="true"></i></summary><p>Nasi architekci i doradcy w salonie. Pomogą też dobrać płytki, ceramikę i meble do stylu wnętrza i budżetu.</p></details><details><summary>Co przygotować do wizualizacji?<i aria-hidden="true"></i></summary><p>Wymiary łazienki (najlepiej rzut z zaznaczonymi oknami, drzwiami i pionami), kilka zdjęć obecnego stanu i inspiracje, które Ci się podobają. Rzut i zdjęcia możesz wysłać przez formularz kontaktowy.</p></details><details><summary>Czy mogę zobaczyć płytki na żywo?<i aria-hidden="true"></i></summary><p>Tak. Na 500 m² ekspozycji są gotowe aranżacje łazienek, stojaki z płytkami, wanny, kabiny i meble.</p></details><details><summary>Czy dowozicie towar?<i aria-hidden="true"></i></summary><p>Tak, dostarczamy zamówiony towar na terenie całej Polski. Szczegóły ustalisz z naszym handlowcem.</p></details></div>
  </div>
 </section>
-
-<section class="sec" id="kontakt">
- <div class="wrap kt">
-  <div class="kt-dane">
-   <svg class="drop" aria-hidden="true"><use href="#kr"/></svg>
-   <h2 class="h2">Zapraszamy do salonu</h2>
-   <a class="kt-tel" href="tel:+48501594063">501 594 063</a>
-   <a class="kt-tel" href="tel:+48793836361">793 836 361</a>
-   <a class="kt-mail" href="mailto:salon@aquapiaseczno.pl">salon@aquapiaseczno.pl</a>
-   <div class="kt-adr">
-    <div><h3>Adres</h3><p>ul. Dworcowa 10<br>05-500 Piaseczno</p></div>
-    <div><h3>Godziny otwarcia</h3><p>pon.-pt. 9:00-18:00<br>sobota 10:00-15:00</p></div>
-   </div>
-   <p class="kt-soc"><a href="https://www.facebook.com/aquapiaseczno/" rel="noopener" target="_blank">Facebook</a><a href="https://www.instagram.com/salon.aqua.piaseczno/" rel="noopener" target="_blank">Instagram</a></p>
-   <div class="mapa" id="mapa" data-src="https://www.google.com/maps?q=Aqua+%C5%81azienka,+Dworcowa+10,+05-500+Piaseczno&amp;hl=pl&amp;output=embed" aria-label="Mapa dojazdu"></div>
-  </div>
-  <form id="form" novalidate>
-   <h3>Zostaw kontakt, oddzwonimy</h3>
-   <p>Napisz, jaką łazienkę planujesz. Doradca oddzwoni w dogodnych godzinach.</p>
-   <div class="f-row two">
-    <label>Imię<input type="text" name="imie" autocomplete="name"></label>
-    <label>Telefon<input type="tel" name="tel" autocomplete="tel"></label>
-   </div>
-   <div class="f-row">
-    <label>E-mail<input type="email" name="email" autocomplete="email"></label>
-    <label>Wiadomość<textarea name="msg" placeholder="np. łazienka 6 m² na poddaszu, prysznic zamiast wanny"></textarea></label>
-    <label>Rzut lub zdjęcia łazienki (nieobowiązkowo)<input type="file" name="pliki" multiple accept="image/*,.pdf"></label>
-   </div>
-   <label class="f-chk"><input type="checkbox" name="wiz" checked>Chcę bezpłatną wizualizację 3D</label>
-   <button class="btn" type="submit">Wyślij</button>
-   <p class="f-ok" id="fok" hidden>To podgląd. Na docelowej stronie formularz wyśle wiadomość prosto do salonu.</p>
-  </form>
- </div>
-</section>
+<section class="pas-cta"><div class="wrap"><div><h2>Zapraszamy do salonu przy Dworcowej 10</h2><p>Pon.-pt. 9:00-18:00, sobota 10:00-15:00. Przyjdź obejrzeć łazienki na żywo albo zostaw kontakt.</p></div><div class="cta"><a class="btn" href="kontakt.html#form">Umów bezpłatną wizualizację <svg aria-hidden="true"><use href="#kr"/></svg></a><a class="btn ol ciem" href="tel:+48501594063">Zadzwoń: 501 594 063</a></div></div></section>
 </main>
-
 <footer class="ft">
  <div class="wrap">
   <div class="ft-g">
    <div>
-    <a class="logo" href="#top" aria-label="Aqua Piaseczno - strona główna"><img src="img/logo-240.webp" width="240" height="240" alt="Aqua Piaseczno" loading="lazy"></a>
+    <a class="logo" href="index.html" aria-label="Aqua Piaseczno - strona główna"><img src="img/logo-240.webp" width="240" height="240" alt="Aqua Piaseczno" loading="lazy"></a>
     <p class="ft-claim">Salon łazienek w Piasecznie. Tysiąc pomysłów na Twoją łazienkę.</p>
    </div>
-   <div><h4>Strona</h4><ul><li><a href="#galeria">Wizualizacje</a></li><li><a href="#salon">Salon</a></li><li><a href="#oferta">Oferta</a></li><li><a href="#pytania">Pytania</a></li></ul></div>
-   <div><h4>Kontakt</h4><ul><li><a href="tel:+48501594063">501 594 063</a></li><li><a href="tel:+48793836361">793 836 361</a></li><li><a href="mailto:salon@aquapiaseczno.pl">salon@aquapiaseczno.pl</a></li></ul></div>
+   <div><h4>Strona</h4><ul><li><a href="wizualizacje-3d.html">Wizualizacje 3D</a></li><li><a href="salon.html">Salon</a></li><li><a href="oferta.html">Oferta</a></li><li><a href="wyprzedaz.html">Wyprzedaż</a></li><li><a href="pytania.html">Pytania</a></li></ul></div>
+   <div><h4>Kontakt</h4><ul><li><a href="tel:+48501594063">501 594 063</a></li><li><a href="tel:+48793836361">793 836 361</a></li><li><a href="mailto:salon@aquapiaseczno.pl">salon@aquapiaseczno.pl</a></li><li><a href="kontakt.html">Dojazd i godziny</a></li></ul></div>
    <div><h4>Salon</h4><ul><li>ul. Dworcowa 10, 05-500 Piaseczno</li><li>pon.-pt. 9-18, sob. 10-15</li><li>AQUA PIASECZNO Paweł Krakowiak, NIP 663-133-01-35</li></ul></div>
   </div>
   <div class="ft-bot">
-   <span>© <span id="rok">2026</span> Aqua Piaseczno · Polityka prywatności</span>
+   <span>© <span id="rok">2026</span> Aqua Piaseczno · <a href="polityka-prywatnosci.html">Polityka prywatności</a></span>
    <a class="wylinka-badge" href="https://wylinka.pl/?utm_source=aqua-lazienka.pl&amp;utm_medium=stopka&amp;utm_campaign=wykonanie" rel="noopener" title="Strona wykonana przez Wylinka"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" fill="currentColor"><path d="M9.8 22.8l-1.2-7.9 2.2-3.7 15.5 4.6-.5 1.5-7.2 5.5 4.7 15.6 5-15.6 7 0 4.1 12.7-4.2-.9-2.6 1.8-.8-2.2-5.3 15.6-4.3 0 .4 .2-2.1 2.8-1.3-1.1 1.1-1.4-3.1 .2-.1-1.7 2.2-.1-5.7-16.5-4.8 .6-.8 3.1 0 .5-.3 .5 .8 2.2-1.6 .5-.4-1.3-.8 1.6-1.5-.8 .8-1.6-1.4 .6-.6-1.6 2.3-.8 .2-.4 1.3-4.8 5.9-.8-2.4-6.9zM15.2 13.7l-.1-.4-.4 .8-.1 .8 .1 1 .1 .4 .3 .7 .3-.9 .1-.7 0-.8z"/><path class="wy-pod" d="M37.1 49.8l-4.5-13.3 2.6-1.8 4.2 .9 .9 2.8 3-9.7 0-.5 .1-.8 3.2-8.4 .5-1 .6-1 .9-1.1 1.3-1 1.1-.7 1.4-.5 1.4-.3 .7 0 .9 0 1.2 .3 1.4 .6 .8 .5 .7 .7 .6 .7 .5 .9 .3 .9 .1 .9 0 .8-.2 .9-.5 .9-.5 .6-.7 .5-.7 .3-.1-.1 0-.1 .5-.5 .3-.7 .2-.5 0-.6-.1-.6-.3-.7-.4-.5-.4-.4-.5-.3-.6-.3-.7 0-.7 .1-.6 .1-.5 .4-.5 .5-.3 .5-.2 .7-.1 1.5-1.4 5.1-.8 3.3-.3 .7-.5 .7-6 17.5 1.9 .1-.1 1.7-3.1-.2 1.1 1.4-1.3 1.1-2.1-2.8 .4-.2z"/><path class="wy-old" d="M40.8 50l.4-.2-4.1 0-4.2-12.5 2.5-1.7 4.3 .9 .6 1.9 .6-1.6 0-.3 2.4-7.8 0-.5 .1-.8 3.2-8.4 .4-.8 .6-.9 .9-1.2 .9-.9 1.3-.8 1.4-.6 1.2-.3 1.4-.1 1.3 .1 .6 .2 .8 .3 1.1 .6 .9 .7 .7 .9 .5 .9 .3 .9 .1 1.1-.1 .9-.3 .9-.4 .7-.6 .7-.6 .4-.6 .2-.1-.1 0-.1 .5-.5 .3-.7 .2-.5 0-.5-.1-.6-.2-.6-.3-.5-.4-.5-.5-.3-.6-.3-.7-.1-.6 0-.6 .1-.6 .3-.6 .5-.3 .4-.2 .5-.1 .5-.1 1.5-1.4 5.1-.8 3.3-.3 .7-.5 .7-6 17.5 1.9 .1-.1 1.7-3.1-.2 1.1 1.4-1.3 1.1zM49.6 17.1l.6 1.7-1.5 1.9 .4 .4 1.8-2.1-.7-2.1zM48.1 28.3l.5 1.8-1.7 1.8 .4 .4 1.9-2-.6-2.2zM37.9 41.7l1.7-1.5-.4-.4-1.7 1.4zM42.6 38.7l-1.5 2.8 1.1 2-1.3 2.6 .5 .2 1.5-2.8-1.1-2 1.4-2.5z"/></svg><span>wykonanie: <b>Wylinka</b></span></a>
   </div>
  </div>
 </footer>
-
-<nav class="mbar" id="mbar" aria-label="Szybki kontakt"><a href="tel:+48501594063">Zadzwoń</a><a href="#kontakt">Wizualizacja 3D</a></nav>
-
+<nav class="mbar" id="mbar" aria-label="Szybki kontakt"><a href="tel:+48501594063">Zadzwoń</a><a href="kontakt.html#form">Wizualizacja 3D</a></nav>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Powiększone zdjęcie">
  <span class="lb-i" id="lbi"></span>
  <img id="lbimg" alt="">
@@ -512,42 +504,35 @@ form .btn{margin-top:22px;width:100%}
  <button class="lb-p" id="lbp" aria-label="Poprzednie"></button>
  <button class="lb-n" id="lbn" aria-label="Następne"></button>
 </div>
-
-<script>
-(function(){
-var d=document,hd=d.getElementById('hd'),mb=d.getElementById('mbar'),hero=d.querySelector('.hero');
+<script>(function(){
+var d=document,hd=d.getElementById('hd'),mb=d.getElementById('mbar'),top1=d.querySelector('main>section');
 d.getElementById('rok').textContent=new Date().getFullYear();
-function sc(){var y=scrollY;hd.classList.toggle('solid',y>40);mb.classList.toggle('on',y>hero.offsetHeight*.7)}
+function sc(){var y=scrollY;hd.classList.toggle('solid',y>40);mb.classList.toggle('on',y>top1.offsetHeight*.7)}
 addEventListener('scroll',sc,{passive:true});sc();
 var mn=d.getElementById('mnav'),bg=d.getElementById('burger');
 function mo(o){mn.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);d.body.style.overflow=o?'hidden':''}
 bg.onclick=function(){mo(true)};d.getElementById('mnavx').onclick=function(){mo(false)};
 mn.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mo(false)})});
-var secs=['galeria','salon','oferta','pytania','kontakt'].map(function(i){return d.getElementById(i)}),links=d.querySelectorAll('.nav a');
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.toggleAttribute('aria-current',l.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});secs.forEach(function(s){io.observe(s)})}
 function drag(el){var x0,s0,on=false,moved=false;
  el.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;on=true;moved=false;x0=e.clientX;s0=el.scrollLeft;el.classList.add('drag')});
  addEventListener('pointermove',function(e){if(!on)return;var dx=e.clientX-x0;if(Math.abs(dx)>4)moved=true;el.scrollLeft=s0-dx});
  addEventListener('pointerup',function(){if(!on)return;on=false;el.classList.remove('drag');var w=el.firstElementChild.getBoundingClientRect().width+14;el.scrollTo({left:Math.round(el.scrollLeft/w)*w,behavior:'smooth'})});
  el.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
 }
-d.querySelectorAll('.gal').forEach(function(r){var s=r.querySelector('.strip'),bs=r.querySelectorAll('.arr button');drag(s);
+d.querySelectorAll('.gal').forEach(function(r){var s=r.querySelector('.strip'),bs=r.querySelectorAll('.arr button');if(!s)return;drag(s);
  function st(){if(!bs.length)return;bs[0].disabled=s.scrollLeft<4;bs[1].disabled=s.scrollLeft+s.clientWidth>=s.scrollWidth-4}
  s.addEventListener('scroll',st,{passive:true});addEventListener('resize',st);st();
  bs.forEach(function(b){b.onclick=function(){var w=s.firstElementChild.getBoundingClientRect().width+14;s.scrollBy({left:w*(+b.dataset.s),behavior:'smooth'})}})});
 var lb=d.getElementById('lb'),li=d.getElementById('lbimg'),lc=d.getElementById('lbc'),lii=d.getElementById('lbi'),list=[],cur=0,last;
 function show(i){cur=(i+list.length)%list.length;var b=list[cur],im=b.querySelector('img');li.src=im.currentSrc||im.src;var big=new Image();big.onload=function(){if(list[cur]===b)li.src=b.dataset.big};setTimeout(function(){big.src=b.dataset.big},150);li.alt=im.alt;var f=b.closest('figure');lc.textContent=b.dataset.cap||(f&&f.querySelector('figcaption')?f.querySelector('figcaption').textContent:im.alt);lii.textContent=list.length>1?(cur+1)+' / '+list.length:'';d.getElementById('lbp').hidden=d.getElementById('lbn').hidden=list.length<2}
-function open(b){var g=b.closest('[data-g]');list=[].slice.call(g.querySelectorAll('[data-big]'));last=b;lb.classList.add('open');d.body.style.overflow='hidden';show(list.indexOf(b));d.getElementById('lbx').focus()}
+function open(b){var g=b.closest('[data-g]');list=g?[].slice.call(g.querySelectorAll('[data-big]')):[b];last=b;lb.classList.add('open');d.body.style.overflow='hidden';show(list.indexOf(b));d.getElementById('lbx').focus()}
 function close(){lb.classList.remove('open');d.body.style.overflow='';li.removeAttribute('src');if(last)last.focus()}
 d.querySelectorAll('[data-big]').forEach(function(b){b.addEventListener('click',function(){open(b)})});
 d.getElementById('lbx').onclick=close;d.getElementById('lbp').onclick=function(){show(cur-1)};d.getElementById('lbn').onclick=function(){show(cur+1)};
 lb.addEventListener('click',function(e){if(e.target===lb)close()});
 addEventListener('keydown',function(e){if(e.key==='Escape'){if(lb.classList.contains('open'))close();else if(mn.classList.contains('open'))mo(false)}if(!lb.classList.contains('open'))return;if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
 var tx=null;lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)show(cur+(dx<0?1:-1));tx=null});
-var mp=d.getElementById('mapa');
-if('IntersectionObserver' in window){var mo2=new IntersectionObserver(function(es){if(es[0].isIntersecting){var f=d.createElement('iframe');f.src=mp.dataset.src;f.title='Mapa: ul. Dworcowa 10, Piaseczno';f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';mp.appendChild(f);mo2.disconnect()}},{rootMargin:'300px'});mo2.observe(mp)}
-d.getElementById('form').addEventListener('submit',function(e){e.preventDefault();d.getElementById('fok').hidden=false});
-})();
-</script>
+var fm=d.getElementById('form');if(fm)fm.addEventListener('submit',function(e){e.preventDefault();d.getElementById('fok').hidden=false});
+})();</script>
 </body>
 </html>
