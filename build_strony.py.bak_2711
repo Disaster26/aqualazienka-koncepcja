@@ -1,0 +1,639 @@
+# Generator podstron podglądu Aqua (statyczne HTML, wspólny nagłówek i stopka)
+import os, re, json, html
+D = os.path.dirname(os.path.abspath(__file__))
+r = lambda f: open(os.path.join(D, f), encoding='utf-8').read()
+BASE = 'https://wylinka-podglad.pl/aqualazienka-koncepcja/'
+TEL1, TEL1H = '501 594 063', '+48501594063'
+TEL2, TEL2H = '793 836 361', '+48793836361'
+MAIL = 'salon@aquapiaseczno.pl'
+
+src = r('src.html')
+CSS = src.split('<style>', 1)[1].split('</style>', 1)[0]
+CSS = CSS.replace('{{BADGE_STYLE}}', r('badge_style.part').replace('<style>', '').replace('</style>', '').strip())
+CSS += r'''
+/* podstrony */
+.ph{position:relative;background:var(--ink);color:#fff;padding:calc(var(--hh) + 28px) 0 clamp(48px,6vw,96px);overflow:hidden}
+.ph-g{display:grid;gap:clamp(28px,4vw,72px);align-items:center;grid-template-columns:minmax(0,1fr)}
+.ph-g>*,.txt2>*,.rez>*,.kt>*,.faq-g>*{min-width:0}
+.txt2,.rez{grid-template-columns:minmax(0,1fr)}
+@media (min-width:1000px){.ph-g{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}}
+.bc{display:flex;flex-wrap:wrap;gap:6px 10px;list-style:none;margin:0 0 22px;padding:0;font-size:14.5px;color:rgba(255,255,255,.66)}
+.bc li+li::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold);margin:0 10px 2px 0;vertical-align:middle}
+.bc a{text-decoration:none;color:rgba(255,255,255,.85)}
+.bc a:hover{color:#fff;text-decoration:underline}
+.ph h1{font-size:clamp(34px,2.6vw + 18px,72px);max-width:17ch}
+.ph .lead{margin-top:18px;max-width:54ch;font-size:clamp(17px,.35vw + 15.5px,21px);font-weight:300;color:rgba(255,255,255,.86)}
+.ph .cta{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+.ph-f{margin:0;position:relative;max-width:620px;width:100%;justify-self:end}
+.ph-f::before{content:"";position:absolute;inset:-12px 12px 12px -12px;border:1.5px solid var(--gold);pointer-events:none}
+.ph-f img{position:relative;width:100%;aspect-ratio:4/3;object-fit:cover}
+.ph-f.pion img{aspect-ratio:4/5}
+.ph-f.kolo{max-width:400px;border-radius:50%}
+.ph-f.kolo::before{inset:-14px;border-radius:50%}
+.ph-f.kolo img{border-radius:50%;aspect-ratio:1}
+@media (max-width:999px){.ph-f{justify-self:start;max-width:560px;margin-left:12px;width:calc(100% - 12px)}}
+.lnk{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-weight:500;text-decoration:none;border-bottom:1.5px solid var(--gold);padding-bottom:2px}
+.lnk::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+.lnk:hover{color:var(--goldd)}
+.salon .lnk,.ph .lnk{color:#fff}
+.of a{text-decoration:none;display:block}
+.of a:hover h3{color:var(--goldd)}
+.of a:hover img{transform:scale(1.035)}
+.of img{transition:transform .6s cubic-bezier(.3,.7,.4,1)}
+.of .wiecej{display:inline-block;margin-top:10px;font-size:15px;font-weight:500;border-bottom:1px solid var(--gold)}
+.of-grid.c3{grid-template-columns:1fr 1fr}
+@media (min-width:1000px){.of-grid.c3{grid-template-columns:repeat(3,1fr)}}
+.gr{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:600px){.gr{grid-template-columns:1fr 1fr}}
+@media (min-width:1100px){.gr{grid-template-columns:repeat(3,1fr)}}
+.gr.pion{grid-template-columns:1fr 1fr}
+@media (min-width:900px){.gr.pion{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1300px){.gr.pion{grid-template-columns:repeat(4,1fr)}}
+.gr figure{margin:0}
+.gr button{display:block;width:100%;padding:0;border:0;background:var(--line);cursor:zoom-in;aspect-ratio:16/9;overflow:hidden}
+.gr.pion button{aspect-ratio:3/4}
+.gr img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.3,.7,.4,1)}
+.gr button:hover img{transform:scale(1.035)}
+.gr figcaption{margin-top:8px;font-size:15px;color:var(--mut)}
+.kroki{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:k}
+@media (min-width:900px){.kroki{grid-template-columns:repeat(3,1fr);gap:40px}}
+.kroki li{padding:24px 0;border-top:1px solid var(--line);counter-increment:k}
+.kroki li::before{content:counter(k);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);font:500 19px/1 Lora,Georgia,serif;margin-bottom:14px}
+.kroki h3{font-size:22px}
+.kroki p{margin-top:8px;color:var(--mut);font-size:16px}
+.txt2{display:grid;gap:clamp(30px,4vw,80px)}
+@media (min-width:1000px){.txt2{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.txt2 p+p{margin-top:16px}
+.txt2 .ink2{color:var(--ink2)}
+.lista{list-style:none;margin:0;padding:0;display:grid;gap:0}
+@media (min-width:600px){.lista{grid-template-columns:1fr 1fr;column-gap:32px}}
+.lista li{padding:14px 0 14px 26px;border-top:1px solid var(--line);position:relative}
+.lista li::before{content:"";position:absolute;left:2px;top:23px;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--gold)}
+.inne{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.inne a{padding:10px 18px;border:1px solid var(--gold);text-decoration:none;font-size:16px}
+.inne a:hover{background:var(--gold)}
+.inne a[aria-current]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pas-cta{background:var(--sz);padding:clamp(40px,5vw,72px) 0}
+.pas-cta .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.pas-cta h2{font-size:clamp(26px,1.6vw + 18px,44px);max-width:22ch}
+.pas-cta p{margin-top:8px;color:var(--mut);max-width:56ch}
+.pas-cta .cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn.ol.ciem{color:var(--ink)}
+/* wyprzedaz */
+.uwaga{padding:16px 20px;border-left:3px solid var(--gold);background:var(--sz);color:var(--ink2);font-size:16px;margin-bottom:clamp(28px,3vw,44px)}
+.pr-grid{display:grid;gap:clamp(22px,2vw,32px);grid-template-columns:1fr}
+@media (min-width:640px){.pr-grid{grid-template-columns:1fr 1fr}}
+@media (min-width:1100px){.pr-grid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1600px){.pr-grid{grid-template-columns:repeat(4,1fr)}}
+.pr{margin:0;display:flex;flex-direction:column;border:1px solid var(--line);background:#fff}
+.pr button.zd{display:block;padding:0;border:0;background:var(--line);cursor:zoom-in;aspect-ratio:4/3;overflow:hidden}
+.pr button.zd img{width:100%;height:100%;object-fit:cover}
+.pr-in{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}
+.pr h3{font-size:21px}
+.pr .op{margin-top:6px;color:var(--mut);font-size:15.5px;line-height:1.5}
+.pr .ceny{margin-top:14px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.pr .cena{font:500 24px/1 Lora,Georgia,serif}
+.pr .stara{color:var(--mut);text-decoration:line-through;font-size:16px}
+.pr .info{font-size:13.5px;color:var(--mut);margin-top:4px}
+.pr .dod{margin-top:auto;padding-top:16px}
+.pr .dod button{width:100%;min-height:50px;border:1.5px solid var(--gold);background:transparent;font:500 16px/1.2 Jost,system-ui,sans-serif;cursor:pointer;color:var(--ink)}
+.pr .dod button:hover{background:rgba(200,162,74,.18)}
+.pr .dod button[aria-pressed=true]{background:var(--gold)}
+.rez{margin-top:clamp(40px,5vw,72px);display:grid;gap:clamp(24px,3vw,56px)}
+@media (min-width:1000px){.rez{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.rez-l ul{list-style:none;margin:18px 0 0;padding:0}
+.rez-l li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.rez-l li button{border:0;background:transparent;color:var(--goldd);cursor:pointer;font:500 15px Jost,sans-serif;padding:0 4px}
+.rez-l .pusto{color:var(--mut);margin-top:14px}
+.rbar{position:fixed;right:16px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:45;display:none;align-items:center;gap:10px;min-height:52px;padding:0 20px;background:var(--ink);color:#fff;text-decoration:none;font:500 16px/1 Jost,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.rbar.on{display:inline-flex}
+.rbar b{display:grid;place-items:center;min-width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--ink)}
+@media (min-width:1100px){.rbar{bottom:24px;right:24px}}
+.polityka h2{font-size:clamp(23px,1vw + 18px,30px);margin-top:36px}
+.polityka p,.polityka li{color:var(--ink2);max-width:75ch}
+.polityka p{margin-top:12px}
+.mapa.duza{aspect-ratio:auto;height:clamp(320px,40vw,520px)}
+'''
+
+SVG_KR = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="kr" viewBox="0 0 22 30"><path d="M11 1.5C11 1.5 2 12.2 2 19.2a9 9 0 0 0 18 0C20 12.2 11 1.5 11 1.5z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M14.5 13.5c-3.6 1.6-6.6 5-6.2 9.2M16.6 18.2c-2.6 1-4.6 3.1-4.8 6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol></svg>'
+DROP = '<svg class="drop" aria-hidden="true"><use href="#kr"/></svg>'
+KR = '<svg aria-hidden="true"><use href="#kr"/></svg>'
+
+MENU = [('wizualizacje-3d.html', 'Wizualizacje 3D', 'Wizualizacje 3D'), ('salon.html', 'Salon', 'Salon w Piasecznie'),
+        ('oferta.html', 'Oferta', 'Oferta'), ('wyprzedaz.html', 'Wyprzedaż', 'Wyprzedaż z ekspozycji'),
+        ('pytania.html', 'Pytania', 'Pytania i odpowiedzi'), ('kontakt.html', 'Kontakt', 'Kontakt i dojazd')]
+
+GRUPY = [
+ ('plytki-i-gresy', 'Płytki i gresy', 'of-plytki', 'Stojaki z płytkami Tubądzin w salonie Aqua', 'Glazura i gresy do łazienki, m.in. Tubądzin.',
+  'Płytki łazienkowe i gresy w Piasecznie', 'Glazura, gresy i płytki dekoracyjne do łazienki, kuchni i salonu. Duże formaty, imitacje kamienia i drewna, płytki we wzory.',
+  ['Glazura ścienna i płytki dekoracyjne', 'Gresy podłogowe, także wielkoformatowe', 'Płytki imitujące kamień, marmur i drewno', 'Mozaiki i płytki we wzory', 'Płytki tarasowe i na zewnątrz', 'Kleje, fugi i akcesoria do montażu'],
+  'Płytki najlepiej wybierać na żywo: kolor, połysk i struktura na zdjęciu zawsze wyglądają trochę inaczej niż w świetle łazienki. W salonie zobaczysz je na stojakach i w gotowych aranżacjach, a doradca pomoże policzyć potrzebną ilość z zapasem na docinki.',
+  ['s4', 's3', 'w5']),
+ ('ceramika', 'Ceramika łazienkowa', 'of-ceramika', 'Kolorowe umywalki nablatowe na ekspozycji', 'Umywalki, miski WC, bidety.',
+  'Ceramika łazienkowa: umywalki i miski WC', 'Umywalki nablatowe, wpuszczane i meblowe, miski WC wiszące i stojące, bidety oraz stelaże podtynkowe.',
+  ['Umywalki nablatowe, wpuszczane i meblowe', 'Miski WC wiszące i stojące, bezkołnierzowe', 'Bidety i deski wolnoopadające', 'Stelaże podtynkowe i przyciski spłukujące', 'Umywalki kolorowe i z kamienia', 'Brodziki i odpływy liniowe'],
+  'Ceramikę dobieramy do mebli i baterii, tak aby całość tworzyła spójny zestaw. Na ekspozycji zobaczysz różne kształty i kolory umywalek, w tym modele nablatowe, które często stają się ozdobą łazienki.',
+  ['s7', 'w4', 'w11']),
+ ('wanny', 'Wanny', 'of-wanny', 'Wanna wolnostojąca na ekspozycji w salonie', 'Wolnostojące i do zabudowy.',
+  'Wanny wolnostojące i do zabudowy', 'Wanny wolnostojące, prostokątne, narożne i asymetryczne, akrylowe i z konglomeratu, z baterią wolnostojącą lub ścienną.',
+  ['Wanny wolnostojące', 'Wanny prostokątne do zabudowy', 'Wanny narożne i asymetryczne', 'Obudowy i parawany nawannowe', 'Baterie wolnostojące i ścienne', 'Syfony i przelewy, także w kolorze armatury'],
+  'Wanna wolnostojąca to dziś częsty środek aranżacji, ale potrzebuje miejsca i przemyślanego podejścia do odpływu. W salonie stoi kilka modeli, do których możesz wejść i sprawdzić wygodę, a w wizualizacji 3D zobaczysz, jak zmieści się w Twojej łazience.',
+  ['s5', 's9', 'w3']),
+ ('kabiny-prysznicowe', 'Kabiny prysznicowe', 'of-kabiny', 'Kabina prysznicowa ze szklanymi drzwiami na ekspozycji', 'Kabiny, także parowe, m.in. Radaway.',
+  'Kabiny prysznicowe i ścianki walk-in', 'Kabiny z drzwiami przesuwnymi i otwieranymi, ścianki walk-in, kabiny parowe oraz brodziki i odpływy liniowe, m.in. Radaway.',
+  ['Kabiny z drzwiami przesuwnymi i uchylnymi', 'Ścianki walk-in', 'Kabiny parowe', 'Szkło przezroczyste, grafitowe i ryflowane', 'Profile chrom, czarne, złote', 'Brodziki i odpływy liniowe'],
+  'Prysznic bez brodzika z dużą taflą szkła optycznie powiększa łazienkę. Na ekspozycji sprawdzisz grubość szkła, kolor profili i sposób otwierania drzwi, a doradca podpowie, jaki spadek i odpływ wybrać przy danej posadzce.',
+  ['s11', 's10', 'w7']),
+ ('baterie', 'Baterie łazienkowe', 's2', 'Wanna z marmurem i złotą baterią', 'Umywalkowe, wannowe, podtynkowe.',
+  'Baterie łazienkowe i zestawy prysznicowe', 'Baterie umywalkowe, wannowe i prysznicowe, systemy podtynkowe i deszczownice w chromie, czerni, złocie i stali szczotkowanej.',
+  ['Baterie umywalkowe stojące i ścienne', 'Baterie wannowe i wolnostojące', 'Systemy podtynkowe i deszczownice', 'Zestawy prysznicowe natynkowe', 'Wykończenia: chrom, czerń, złoto, stal', 'Akcesoria w tym samym kolorze'],
+  'Kolor armatury warto wybrać na początku, bo wpływa na dobór odpływów, uchwytów i akcesoriów. W salonie zobaczysz złote, czarne i chromowane baterie w gotowych łazienkach, obok materiałów, z którymi zwykle się je łączy.',
+  ['s10', 'w1', 'w11']),
+ ('meble-i-lustra', 'Meble i lustra', 'of-meble', 'Szafka z umywalką i podświetlanym lustrem', 'Szafki, blaty, lustra z podświetleniem.',
+  'Meble łazienkowe i lustra', 'Szafki podumywalkowe, słupki, blaty, lustra z podświetleniem LED i lustra okrągłe, w wymiarach standardowych i na wymiar.',
+  ['Szafki podumywalkowe wiszące i stojące', 'Słupki i szafki wiszące', 'Blaty drewniane i kamienne', 'Lustra z podświetleniem LED', 'Lustra okrągłe i w ramach', 'Uchwyty i oświetlenie'],
+  'Dobrze zaplanowane meble decydują o tym, czy w łazience jest porządek. Doradca pomoże dobrać szerokość szafki do umywalki i ilość miejsca do przechowywania, a lustro i światło do charakteru wnętrza.',
+  ['s1', 's8', 'w6']),
+ ('grzejniki', 'Grzejniki łazienkowe', 'of-grzejniki', 'Czarny grzejnik łazienkowy w wizualizacji łazienki', 'Drabinkowe, dekoracyjne, elektryczne.',
+  'Grzejniki łazienkowe', 'Grzejniki drabinkowe i dekoracyjne, wodne, elektryczne i dwufunkcyjne, w kolorach dopasowanych do armatury.',
+  ['Grzejniki drabinkowe', 'Grzejniki dekoracyjne', 'Grzejniki elektryczne i dwufunkcyjne', 'Grzałki i zawory w kolorze armatury', 'Wieszaki i półki na ręczniki', 'Kolory: biel, czerń, złoto, antracyt'],
+  'Grzejnik w łazience to też miejsce na ręczniki, więc warto przemyśleć jego wysokość i położenie już na etapie projektu. W wizualizacji 3D sprawdzisz, gdzie będzie najwygodniejszy.',
+  ['w8', 'w12', 'w2']),
+ ('akcesoria', 'Akcesoria łazienkowe', 'w8', 'Zielona ściana z płytek i złote dodatki', 'Także środki czystości z nanosrebrem.',
+  'Akcesoria łazienkowe i środki czystości', 'Uchwyty, wieszaki, półki, dozowniki i kosze oraz środki czystości z nanosrebrem do ceramiki, szkła i armatury.',
+  ['Wieszaki, uchwyty i półki', 'Dozowniki, mydelniczki, kubki', 'Szczotki WC i kosze', 'Akcesoria w kolorze armatury', 'Środki czystości z nanosrebrem', 'Preparaty do szkła, fug i kamienia'],
+  'Drobne akcesoria w jednym kolorze z armaturą domykają aranżację. Do pielęgnacji nowej łazienki polecamy środki z nanosrebrem, które ułatwiają utrzymanie czystości szkła i ceramiki.',
+  ['s6', 'w13', 'w9']),
+ ('elewacja-i-tarasy', 'Elewacja i tarasy', 'of-tarasy', 'Ekspozycja płytek tarasowych Zoya przed salonem', 'Deski elewacyjne, płytki tarasowe Zoya.',
+  'Elewacja, tarasy i wykończenie domu', 'Deski elewacyjne i tarasowe, płytki tarasowe Zoya, panele winylowe, sztukateria, listwy przypodłogowe i drzwi.',
+  ['Płytki tarasowe Zoya', 'Deski tarasowe', 'Deski elewacyjne', 'Panele winylowe', 'Sztukateria i listwy przypodłogowe', 'Drzwi wewnętrzne'],
+  'Wykańczasz cały dom? Przed wejściem do salonu jest ekspozycja płytek tarasowych, a w środku materiały do pozostałych pomieszczeń. Dzięki temu łazienkę, podłogi i taras dobierzesz w jednym miejscu.',
+  ['s12', 'w10', 'w14']),
+]
+
+VA = ['Zielona zabudowa, złota armatura i okrągłe lustro', 'Łazienka na poddaszu z oknem dachowym i wanną', 'Drewno, złote dodatki i wanna wolnostojąca', 'Niebieski marmur na ścianie i umywalka nablatowa', 'Zielone panele ścienne i płytki we wzory', 'Poddasze z wanną wolnostojącą i drewnianym blatem', 'Drewniany blat, okrągłe lustro i kabina walk-in', 'Zielona ściana z płytek i złote dodatki', 'Wanna wolnostojąca przy oknie i drewniane szafki', 'Granatowa ściana na poddaszu i wanna wolnostojąca', 'Czarny marmur, drewno i złota armatura', 'Ciepłe drewno, czarne dodatki i wanna przy oknie', 'Lastryko, wanna i okrągłe lustro', 'Biała łazienka z wanną wolnostojącą i oknem']
+SA = ['Podświetlana zabudowa z lustrem na ekspozycji', 'Wanna z marmurem i złotą baterią', 'Zielona wanna wolnostojąca przy stojakach z płytkami', 'Stojaki z płytkami Tubądzin', 'Wanna wolnostojąca na drewnianej podłodze', 'Łazienka z łukowym przejściem i wanną', 'Kolorowe umywalki nablatowe', 'Drewniana ściana, okrągłe lustro i wanna', 'Wanna przy marmurowej ścianie', 'Kabina z marmurem i czarną armaturą', 'Kabina prysznicowa ze szkła na ekspozycji', 'Wanna i ciemna ściana z lustrem']
+
+def alt_of(k):
+    if k.startswith('w'): return 'Wizualizacja 3D: ' + VA[int(k[1:]) - 1]
+    return 'Salon Aqua: ' + SA[int(k[1:]) - 1]
+
+def fig_w(i, sizes='(min-width:1100px) 31vw, (min-width:600px) 47vw, 92vw'):
+    return f'<figure><button data-big="img/w{i}-big.webp"><img src="img/w{i}-480.webp" srcset="img/w{i}-480.webp 480w, img/w{i}-800.webp 800w, img/w{i}-big.webp 1170w" sizes="{sizes}" width="800" height="450" alt="Wizualizacja 3D: {VA[i-1]}" loading="lazy" decoding="async"></button><figcaption>{VA[i-1]}</figcaption></figure>'
+
+def fig_s(i, sizes='(min-width:1300px) 23vw, (min-width:900px) 31vw, 47vw'):
+    return f'<figure><button data-big="img/s{i}-big.webp"><img src="img/s{i}-360.webp" srcset="img/s{i}-360.webp 360w, img/s{i}-600.webp 600w, img/s{i}-big.webp 1000w" sizes="{sizes}" width="600" height="800" alt="Salon Aqua: {SA[i-1]}" loading="lazy" decoding="async"></button><figcaption>{SA[i-1]}</figcaption></figure>'
+
+def img_any(k, sizes, cls='', eager=False):
+    ld = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    if k.startswith('of-'):
+        return f'<img src="img/{k}-640.webp" srcset="img/{k}-400.webp 400w, img/{k}-640.webp 640w" sizes="{sizes}" width="640" height="800" alt="" {ld} decoding="async">'
+    if k.startswith('w'):
+        return f'<img src="img/{k}-800.webp" srcset="img/{k}-480.webp 480w, img/{k}-800.webp 800w, img/{k}-big.webp 1170w" sizes="{sizes}" width="800" height="450" alt="{alt_of(k)}" {ld} decoding="async">'
+    return f'<img src="img/{k}-600.webp" srcset="img/{k}-360.webp 360w, img/{k}-600.webp 600w, img/{k}-big.webp 1000w" sizes="{sizes}" width="600" height="800" alt="{alt_of(k)}" {ld} decoding="async">'
+
+ORG = {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": BASE + "#salon", "name": "Salon Łazienek Aqua Piaseczno",
+       "alternateName": "Aqua Łazienka", "url": BASE, "telephone": "+48 501 594 063", "email": MAIL, "image": BASE + "img/hero-2000.webp", "logo": BASE + "img/logo-240.webp",
+       "description": "Salon łazienek w Piasecznie: 500 m² ekspozycji, płytki, gresy, wanny, kabiny, armatura, meble i grzejniki. Bezpłatna wizualizacja 3D łazienki dla klientów salonu. Dostawa w całej Polsce.",
+       "address": {"@type": "PostalAddress", "streetAddress": "ul. Dworcowa 10", "postalCode": "05-500", "addressLocality": "Piaseczno", "addressRegion": "mazowieckie", "addressCountry": "PL"},
+       "geo": {"@type": "GeoCoordinates", "latitude": 52.0678541, "longitude": 21.0170993},
+       "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "18:00"},
+                                     {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "15:00"}],
+       "areaServed": ["Piaseczno", "Warszawa", "powiat piaseczyński"], "sameAs": ["https://www.facebook.com/aquapiaseczno/", "https://www.instagram.com/salon.aqua.piaseczno/"],
+       "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Bezpłatna wizualizacja 3D łazienki"}, "price": "0", "priceCurrency": "PLN"}]}
+
+def ld(o): return '<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False) + '</script>'
+
+def crumbs(items):
+    lis = ''.join((f'<li><a href="{u}">{n}</a></li>' if u else f'<li aria-current="page">{n}</li>') for n, u in items)
+    o = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + (u or '')} for i, (n, u) in enumerate(items) if u is not None or i == len(items) - 1]}
+    return f'<ol class="bc">{lis}</ol>', ld(o)
+
+def page(fn, title, desc, main, cur='', extra_head='', extra_js='', preload=''):
+    nav = ''.join(f'<a href="{u}"' + (' aria-current="page"' if u == cur else '') + f'>{n}</a>' for u, n, _ in MENU)
+    mnav = ''.join(f'<li><a href="{u}">{m}</a></li>' for u, _, m in MENU)
+    ftnav = ''.join(f'<li><a href="{u}">{n}</a></li>' for u, n, _ in MENU[:5])
+    canon = BASE + ('' if fn == 'index.html' else fn)
+    s = f'''<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{canon}">
+<meta property="og:type" content="website"><meta property="og:locale" content="pl_PL"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}img/hero-2000.webp">
+<meta name="theme-color" content="#17181B">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch.png">
+{preload}<link rel="preload" as="font" type="font/woff2" href="fonts/lora-rdzen.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/jost-rdzen.woff2" crossorigin>
+<style>{CSS}</style>
+{extra_head}</head>
+<body>
+{SVG_KR}
+<a class="skip" href="#tresc" style="position:absolute;left:-9999px">Przejdź do treści</a>
+<header class="hd" id="hd">
+ <div class="wrap">
+  <a class="logo" href="index.html" aria-label="Aqua Piaseczno - strona główna"><img src="img/logo-240.webp" width="240" height="240" alt="Aqua Piaseczno"></a>
+  <nav class="nav" aria-label="Menu główne">{nav}</nav>
+  <a class="btn hd-tel" href="tel:{TEL1H}">{TEL1}</a>
+  <button class="burger" id="burger" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mnav"><span></span></button>
+ </div>
+</header>
+<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu">
+ <div class="mnav-top">
+  <a class="logo" href="index.html" aria-label="Aqua Piaseczno - strona główna"><img src="img/logo-120.webp" width="120" height="120" alt="Aqua Piaseczno"></a>
+  <button class="mnav-x" id="mnavx" aria-label="Zamknij menu">&times;</button>
+ </div>
+ <ul><li><a href="index.html">Strona główna</a></li>{mnav}</ul>
+ <div class="mnav-bot">
+  <a class="btn" href="tel:{TEL1H}">Zadzwoń: {TEL1}</a>
+  <p>ul. Dworcowa 10, Piaseczno · pon.-pt. 9-18, sob. 10-15</p>
+ </div>
+</div>
+<main id="tresc">
+{main}
+</main>
+<footer class="ft">
+ <div class="wrap">
+  <div class="ft-g">
+   <div>
+    <a class="logo" href="index.html" aria-label="Aqua Piaseczno - strona główna"><img src="img/logo-240.webp" width="240" height="240" alt="Aqua Piaseczno" loading="lazy"></a>
+    <p class="ft-claim">Salon łazienek w Piasecznie. Tysiąc pomysłów na Twoją łazienkę.</p>
+   </div>
+   <div><h4>Strona</h4><ul>{ftnav}</ul></div>
+   <div><h4>Kontakt</h4><ul><li><a href="tel:{TEL1H}">{TEL1}</a></li><li><a href="tel:{TEL2H}">{TEL2}</a></li><li><a href="mailto:{MAIL}">{MAIL}</a></li><li><a href="kontakt.html">Dojazd i godziny</a></li></ul></div>
+   <div><h4>Salon</h4><ul><li>ul. Dworcowa 10, 05-500 Piaseczno</li><li>pon.-pt. 9-18, sob. 10-15</li><li>wizualizacje 3D bezpłatnie</li></ul></div>
+  </div>
+  <div class="ft-bot">
+   <span>© <span id="rok">2026</span> Aqua Piaseczno · <a href="polityka-prywatnosci.html">Polityka prywatności</a></span>
+   {r('badge_link.part').strip()}
+  </div>
+ </div>
+</footer>
+<nav class="mbar" id="mbar" aria-label="Szybki kontakt"><a href="tel:{TEL1H}">Zadzwoń</a><a href="kontakt.html#form">Wizualizacja 3D</a></nav>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Powiększone zdjęcie">
+ <span class="lb-i" id="lbi"></span>
+ <img id="lbimg" alt="">
+ <p class="lb-c" id="lbc"></p>
+ <button class="lb-x" id="lbx" aria-label="Zamknij">&times;</button>
+ <button class="lb-p" id="lbp" aria-label="Poprzednie"></button>
+ <button class="lb-n" id="lbn" aria-label="Następne"></button>
+</div>
+<script>{JS}{extra_js}</script>
+</body>
+</html>
+'''
+    open(os.path.join(D, fn), 'w', encoding='utf-8').write(s)
+    return fn
+
+JS = r'''(function(){
+var d=document,hd=d.getElementById('hd'),mb=d.getElementById('mbar'),top1=d.querySelector('main>section');
+d.getElementById('rok').textContent=new Date().getFullYear();
+function sc(){var y=scrollY;hd.classList.toggle('solid',y>40);mb.classList.toggle('on',y>top1.offsetHeight*.7)}
+addEventListener('scroll',sc,{passive:true});sc();
+var mn=d.getElementById('mnav'),bg=d.getElementById('burger');
+function mo(o){mn.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);d.body.style.overflow=o?'hidden':''}
+bg.onclick=function(){mo(true)};d.getElementById('mnavx').onclick=function(){mo(false)};
+mn.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mo(false)})});
+function drag(el){var x0,s0,on=false,moved=false;
+ el.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;on=true;moved=false;x0=e.clientX;s0=el.scrollLeft;el.classList.add('drag')});
+ addEventListener('pointermove',function(e){if(!on)return;var dx=e.clientX-x0;if(Math.abs(dx)>4)moved=true;el.scrollLeft=s0-dx});
+ addEventListener('pointerup',function(){if(!on)return;on=false;el.classList.remove('drag');var w=el.firstElementChild.getBoundingClientRect().width+14;el.scrollTo({left:Math.round(el.scrollLeft/w)*w,behavior:'smooth'})});
+ el.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+}
+d.querySelectorAll('.gal').forEach(function(r){var s=r.querySelector('.strip'),bs=r.querySelectorAll('.arr button');if(!s)return;drag(s);
+ function st(){if(!bs.length)return;bs[0].disabled=s.scrollLeft<4;bs[1].disabled=s.scrollLeft+s.clientWidth>=s.scrollWidth-4}
+ s.addEventListener('scroll',st,{passive:true});addEventListener('resize',st);st();
+ bs.forEach(function(b){b.onclick=function(){var w=s.firstElementChild.getBoundingClientRect().width+14;s.scrollBy({left:w*(+b.dataset.s),behavior:'smooth'})}})});
+var lb=d.getElementById('lb'),li=d.getElementById('lbimg'),lc=d.getElementById('lbc'),lii=d.getElementById('lbi'),list=[],cur=0,last;
+function show(i){cur=(i+list.length)%list.length;var b=list[cur],im=b.querySelector('img');li.src=im.currentSrc||im.src;var big=new Image();big.onload=function(){if(list[cur]===b)li.src=b.dataset.big};setTimeout(function(){big.src=b.dataset.big},150);li.alt=im.alt;var f=b.closest('figure');lc.textContent=b.dataset.cap||(f&&f.querySelector('figcaption')?f.querySelector('figcaption').textContent:im.alt);lii.textContent=list.length>1?(cur+1)+' / '+list.length:'';d.getElementById('lbp').hidden=d.getElementById('lbn').hidden=list.length<2}
+function open(b){var g=b.closest('[data-g]');list=g?[].slice.call(g.querySelectorAll('[data-big]')):[b];last=b;lb.classList.add('open');d.body.style.overflow='hidden';show(list.indexOf(b));d.getElementById('lbx').focus()}
+function close(){lb.classList.remove('open');d.body.style.overflow='';li.removeAttribute('src');if(last)last.focus()}
+d.querySelectorAll('[data-big]').forEach(function(b){b.addEventListener('click',function(){open(b)})});
+d.getElementById('lbx').onclick=close;d.getElementById('lbp').onclick=function(){show(cur-1)};d.getElementById('lbn').onclick=function(){show(cur+1)};
+lb.addEventListener('click',function(e){if(e.target===lb)close()});
+addEventListener('keydown',function(e){if(e.key==='Escape'){if(lb.classList.contains('open'))close();else if(mn.classList.contains('open'))mo(false)}if(!lb.classList.contains('open'))return;if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+var tx=null;lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)show(cur+(dx<0?1:-1));tx=null});
+var fm=d.getElementById('form');if(fm)fm.addEventListener('submit',function(e){e.preventDefault();d.getElementById('fok').hidden=false});
+})();'''
+
+def ph(crumb_items, h1, lead, img_html, cls='', cta=''):
+    bc, bld = crumbs(crumb_items)
+    return f'''<section class="ph">
+ <div class="wrap ph-g">
+  <div>{bc}<h1>{h1}</h1><p class="lead">{lead}</p>{('<div class="cta">' + cta + '</div>') if cta else ''}</div>
+  <figure class="ph-f {cls}">{img_html}</figure>
+ </div>
+</section>''', bld
+
+def pas_cta(h, p):
+    return f'''<section class="pas-cta"><div class="wrap"><div><h2>{h}</h2><p>{p}</p></div><div class="cta"><a class="btn" href="kontakt.html#form">Umów bezpłatną wizualizację {KR}</a><a class="btn ol ciem" href="tel:{TEL1H}">Zadzwoń: {TEL1}</a></div></div></section>'''
+
+FORM = '''<form id="form" novalidate>
+   <h3>Zostaw kontakt, oddzwonimy</h3>
+   <p>Napisz, jaką łazienkę planujesz. Doradca oddzwoni w dogodnych godzinach.</p>
+   <div class="f-row two">
+    <label>Imię<input type="text" name="imie" autocomplete="name"></label>
+    <label>Telefon<input type="tel" name="tel" autocomplete="tel"></label>
+   </div>
+   <div class="f-row">
+    <label>E-mail<input type="email" name="email" autocomplete="email"></label>
+    <label>Wiadomość<textarea name="msg" placeholder="np. łazienka 6 m² na poddaszu, prysznic zamiast wanny"></textarea></label>
+    <label>Rzut lub zdjęcia łazienki (nieobowiązkowo)<input type="file" name="pliki" multiple accept="image/*,.pdf"></label>
+   </div>
+   <label class="f-chk"><input type="checkbox" name="wiz" checked>Chcę bezpłatną wizualizację 3D</label>
+   <label class="f-chk"><input type="checkbox" name="rodo" required><span>Zgadzam się na kontakt w sprawie zapytania. Zasady przetwarzania danych opisuje <a href="polityka-prywatnosci.html">polityka prywatności</a>.</span></label>
+   <button class="btn" type="submit">Wyślij</button>
+   <p class="f-ok" id="fok" hidden>To podgląd. Na docelowej stronie formularz wyśle wiadomość prosto do salonu.</p>
+  </form>'''
+
+FAQ = [
+ ('Ile kosztuje wizualizacja 3D łazienki?', 'Nic. Dla klientów salonu wykonujemy wizualizację 3D gratis.'),
+ ('Kto przygotowuje projekt?', 'Nasi architekci i doradcy w salonie. Pomogą też dobrać płytki, ceramikę i meble do stylu wnętrza i budżetu.'),
+ ('Co przygotować do wizualizacji?', 'Wymiary łazienki (najlepiej rzut z zaznaczonymi oknami, drzwiami i pionami), kilka zdjęć obecnego stanu i inspiracje, które Ci się podobają. Rzut i zdjęcia możesz wysłać przez formularz kontaktowy.'),
+ ('Czy mogę zobaczyć płytki na żywo?', 'Tak. Na 500 m² ekspozycji są gotowe aranżacje łazienek, stojaki z płytkami, wanny, kabiny i meble.'),
+ ('Czy dowozicie towar?', 'Tak, dostarczamy zamówiony towar na terenie całej Polski. Szczegóły ustalisz z naszym handlowcem.'),
+ ('Co, jeśli zabraknie mi płytek?', 'Zamówimy brakujące sztuki. Najlepiej od razu kupić płytki z kilkuprocentowym zapasem na docinki, doradca pomoże to policzyć.'),
+ ('Jak działa wyprzedaż z ekspozycji?', 'Na podstronie Wyprzedaż zaznaczasz produkty, które Cię interesują, i zostawiasz telefon lub e-mail. To wstępna rezerwacja bez płatności: salon oddzwoni, potwierdzi dostępność i umówi odbiór.'),
+ ('Kiedy salon jest otwarty?', 'Od poniedziałku do piątku 9:00-18:00, w soboty 10:00-15:00.'),
+ ('Gdzie jest salon?', 'Piaseczno, ul. Dworcowa 10. Przyjeżdżają do nas klienci z Piaseczna, Warszawy i okolic.'),
+ ('Czy kupię u was coś poza łazienką?', 'Tak: panele winylowe, sztukaterię, listwy przypodłogowe, deski elewacyjne i tarasowe, płytki tarasowe oraz drzwi.'),
+]
+
+def faq_html(items, first_open=True):
+    return ''.join(f'<details{" open" if (i == 0 and first_open) else ""}><summary>{q}<i aria-hidden="true"></i></summary><p>{a}</p></details>' for i, (q, a) in enumerate(items))
+
+OPINIE = '''<div class="opinie">
+   <figure><blockquote>Ogromny wybór, piękne i różnorodne aranżacje na miejscu, profesjonalni i cierpliwi doradcy.</blockquote><figcaption>Magda P.</figcaption></figure>
+   <figure><blockquote>Kiedy zabrakło mi dwóch paczek płytek, nikt nie kręcił nosem, tylko zamówił dla mnie brakujące sztuki.</blockquote><figcaption>Kasia R.</figcaption></figure>
+   <figure><blockquote>Bardzo duża liczba aranżacji na miejscu, która pomaga się zdecydować. Możliwość wykonania wizualizacji.</blockquote><figcaption>Marek Z.</figcaption></figure>
+  </div>'''
+
+SPACER = 'https://www.google.com/maps/uv?pb=!1s0x47192e163abaad23%3A0x590d158bde87ede4!3m1!7e115!4s%2Fmaps%2Fplace%2Faqua%2Blazienka%2F%4052.0678541%2C21.0170993%2C3a%2C75y%2C75.57h%2C90t%2Fdata%3D*213m4*211e1*213m2*211sKsALFbO5ssMVXeAgWrpHKA*212e0*214m2*213m1*211s0x47192e163abaad23%3A0x590d158bde87ede4!5saqua%20lazienka!15sCgIgAQ&amp;imagekey=!1e10!2sAF1QipOdYFu-rc0R6_fSeukd-NKMhyiO4LO_j7V5qTbf&amp;hl=pl'
+
+def of_card(g, sizes='(min-width:1500px) 15vw, (min-width:1000px) 30vw, 46vw'):
+    slug, nazwa, img, alt, krot = g[0], g[1], g[2], g[3], g[4]
+    if img.startswith('of-'):
+        im = f'<img src="img/{img}-400.webp" srcset="img/{img}-400.webp 400w, img/{img}-640.webp 640w" sizes="{sizes}" width="640" height="800" alt="{alt}" loading="lazy" decoding="async">'
+    else:
+        im = img_any(img, sizes).replace('alt="' + alt_of(img) + '"', f'alt="{alt}"')
+    return f'<figure class="of"><a href="oferta-{slug}.html"><div class="ph">{im}</div><h3>{nazwa}</h3><p>{krot}</p><span class="wiecej">Zobacz</span></a></figure>'
+
+# ---------- strona główna ----------
+idx = src.split('<main id="top">', 1)[1].split('</main>', 1)[0]
+hero = idx.split('<section class="sec" id="galeria">', 1)[0].replace('href="#kontakt"', 'href="kontakt.html#form"')
+viz_strip = ''.join(f'<figure><button data-big="img/w{i}-big.webp"><img src="img/w{i}-480.webp" srcset="img/w{i}-480.webp 480w, img/w{i}-800.webp 800w" sizes="(min-width:1700px) 24vw, (min-width:1280px) 32vw, (min-width:1000px) 40vw, (min-width:700px) 60vw, 86vw" width="800" height="600" alt="Wizualizacja 3D: {VA[i-1]}" loading="lazy" decoding="async"></button></figure>' for i in range(1, 9))
+sal_strip = ''.join(f'<figure><button data-big="img/s{i}-big.webp"><img src="img/s{i}-360.webp" srcset="img/s{i}-360.webp 360w, img/s{i}-600.webp 600w" sizes="(min-width:1700px) 16vw, (min-width:1280px) 19vw, (min-width:1000px) 27vw, (min-width:700px) 38vw, 70vw" width="600" height="800" alt="Salon Aqua: {SA[i-1]}" loading="lazy" decoding="async"></button></figure>' for i in range(1, 13))
+salon_sec = idx.split('<section class="salon" id="salon">', 1)[1].split('</section>', 1)[0]
+salon_sec = salon_sec.replace('href="#kontakt">Jak do nas trafić', 'href="kontakt.html">Jak do nas trafić').replace('<h3 class="opinie-h">', '<a class="lnk" href="salon.html">Więcej o salonie</a>\n  <h3 class="opinie-h">')
+main_idx = hero + f'''
+<section class="sec" id="galeria">
+ <div class="wrap"><div class="sec-h">{DROP}<h2>Zobacz łazienkę, zanim zaczniesz remont</h2><p>Wizualizacja 3D pozwala ocenić zestawienie płytek, ceramiki i mebli jeszcze przed remontem i porównać kilka wariantów. Przesuń zdjęcia palcem albo myszką, kliknij, żeby powiększyć.</p></div></div>
+ <div class="gal"><div class="gal-top"><div><h3>Wizualizacje 3D</h3><p>Projekty przygotowane dla naszych klientów</p></div><div class="arr"><button aria-label="Przewiń w lewo" data-s="-1"></button><button aria-label="Przewiń w prawo" data-s="1"></button></div></div><div class="strip" data-g="w">{viz_strip}</div></div>
+ <div class="gal"><div class="gal-top"><div><h3>Ekspozycja w salonie</h3><p>Tak wygląda salon przy Dworcowej 10</p></div><div class="arr"><button aria-label="Przewiń w lewo" data-s="-1"></button><button aria-label="Przewiń w prawo" data-s="1"></button></div></div><div class="strip pion" data-g="s">{sal_strip}</div></div>
+ <div class="gal-note"><p>Wizualizację wykonujemy dla klientów salonu bezpłatnie. Zobacz wszystkie projekty albo zostaw kontakt, a doradca oddzwoni.</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="wizualizacje-3d.html">Wszystkie wizualizacje</a><a class="btn ol ciem" href="kontakt.html#form">Chcę wizualizację 3D</a></div></div>
+</section>
+<section class="salon" id="salon">{salon_sec}</section>
+<section class="sec" id="oferta">
+ <div class="wrap">
+  <div class="sec-h">{DROP}<h2>Wszystko do łazienki pod jednym dachem</h2><p>Od płytek po lustro i grzejnik. Dużą część zobaczysz w salonie w gotowych aranżacjach łazienek. Kliknij grupę, żeby zobaczyć szczegóły.</p></div>
+  <div class="of-grid">{''.join(of_card(g) for g in GRUPY[:6])}</div>
+  <a class="lnk" href="oferta.html">Cała oferta: także grzejniki, akcesoria, elewacja i tarasy</a>
+ </div>
+</section>
+<section class="sec sz">
+ <div class="wrap">
+  <div class="poza">
+   <div class="ph"><img src="img/s3-600.webp" srcset="img/s3-360.webp 360w, img/s3-600.webp 600w" sizes="(min-width:900px) 260px, 92vw" width="600" height="800" alt="Zielona wanna wolnostojąca na ekspozycji salonu" loading="lazy" decoding="async"></div>
+   <div>
+    <h3>Wyprzedaż z ekspozycji</h3>
+    <p>Wymieniamy aranżacje w salonie dwa razy w roku. Wanny, kabiny, meble i baterie z ekspozycji sprzedajemy wtedy taniej. Zaznacz produkty, które Cię interesują, a salon oddzwoni i potwierdzi rezerwację.</p>
+    <a class="btn" style="margin-top:20px" href="wyprzedaz.html">Zobacz wyprzedaż</a>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="sec" id="pytania">
+ <div class="wrap faq-g">
+  <div class="sec-h">{DROP}<h2>Krótkie pytania, krótkie odpowiedzi</h2><p>Nie znalazłeś odpowiedzi? Zadzwoń: <a href="tel:{TEL1H}" style="color:var(--ink);font-weight:500">{TEL1}</a>.</p><a class="lnk" href="pytania.html">Wszystkie pytania</a></div>
+  <div class="faq">{faq_html(FAQ[:5])}</div>
+ </div>
+</section>
+''' + pas_cta('Zapraszamy do salonu przy Dworcowej 10', 'Pon.-pt. 9:00-18:00, sobota 10:00-15:00. Przyjdź obejrzeć łazienki na żywo albo zostaw kontakt.')
+pre_idx = '<link rel="preload" as="image" href="img/hero-m-760.webp" imagesrcset="img/hero-m-480.webp 480w, img/hero-m-760.webp 760w" imagesizes="100vw" media="(max-width:899px)" fetchpriority="high">\n<link rel="preload" as="image" href="img/hero-1600.webp" imagesrcset="img/hero-1024.webp 1024w, img/hero-1600.webp 1600w, img/hero-2000.webp 1920w" imagesizes="100vw" media="(min-width:900px)" fetchpriority="high">\n'
+page('index.html', 'Salon łazienek Piaseczno - Aqua | płytki, wanny, kabiny, wizualizacje 3D',
+     'Salon łazienek Aqua w Piasecznie, ul. Dworcowa 10: 500 m² ekspozycji, płytki, gresy, wanny, kabiny, armatura i meble. Wizualizacja łazienki 3D gratis. Tel. 501 594 063.',
+     main_idx, '', ld(ORG), '', pre_idx)
+
+# ---------- wizualizacje ----------
+h, b = ph([('Strona główna', 'index.html'), ('Wizualizacje 3D', None)], 'Wizualizacje 3D łazienek', 'Zanim kupisz płytki i zaczniesz remont, zobacz swoją łazienkę w 3D. Projekt przygotowują nasi architekci, dla klientów salonu bezpłatnie.',
+          img_any('w1', '(min-width:1000px) 560px, 92vw', eager=True), '', f'<a class="btn" href="kontakt.html#form">Umów bezpłatną wizualizację {KR}</a>')
+main = h + f'''
+<section class="sec">
+ <div class="wrap">
+  <div class="sec-h">{DROP}<h2>Projekty przygotowane dla naszych klientów</h2><p>Kliknij zdjęcie, żeby je powiększyć. Na telefonie przesuwaj palcem między projektami.</p></div>
+  <div class="gr" data-g="w">{''.join(fig_w(i) for i in range(1, 15))}</div>
+ </div>
+</section>
+<section class="sec sz">
+ <div class="wrap">
+  <div class="sec-h">{DROP}<h2>Jak powstaje wizualizacja</h2></div>
+  <ol class="kroki">
+   <li><h3>Wymiary i pomysł</h3><p>Przynosisz do salonu rzut łazienki z wymiarami albo wysyłasz go w formularzu, razem ze zdjęciami i inspiracjami.</p></li>
+   <li><h3>Dobór produktów</h3><p>Z doradcą wybierasz płytki, ceramikę, armaturę i meble. Na ekspozycji zobaczysz je na żywo.</p></li>
+   <li><h3>Projekt 3D</h3><p>Architekt przygotowuje wizualizację. Możesz porównać kilka wariantów i poprawić szczegóły przed zakupem.</p></li>
+  </ol>
+ </div>
+</section>
+''' + pas_cta('Chcesz zobaczyć swoją łazienkę w 3D?', 'Zostaw kontakt i dołącz rzut, a doradca oddzwoni i umówi szczegóły.')
+page('wizualizacje-3d.html', 'Wizualizacje 3D łazienek gratis - salon Aqua Piaseczno', 'Bezpłatna wizualizacja 3D łazienki dla klientów salonu Aqua w Piasecznie. Zobacz projekty łazienek przygotowane przez naszych architektów.', main, 'wizualizacje-3d.html', b)
+
+# ---------- salon ----------
+h, b = ph([('Strona główna', 'index.html'), ('Salon', None)], 'Salon łazienek w Piasecznie', '500 m² ekspozycji przy ul. Dworcowej 10. Całe łazienki do obejrzenia na żywo.',
+          '<img src="img/okrag-720.webp" srcset="img/okrag-440.webp 440w, img/okrag-720.webp 585w" sizes="(min-width:1000px) 460px, 80vw" width="585" height="585" alt="Alejka ekspozycji w salonie Aqua: łazienki z okrągłymi lustrami, marmurem i drewnem" fetchpriority="high" decoding="async">', 'kolo',
+          f'<a class="btn" href="kontakt.html">Jak do nas trafić</a><a class="btn ol" href="wizualizacje-3d.html">Bezpłatna wizualizacja 3D</a>')
+main = h + f'''
+<section class="sec">
+ <div class="wrap txt2">
+  <div class="sec-h">{DROP}<h2>Łazienki do obejrzenia na żywo</h2></div>
+  <div class="ink2">
+   <p>Zdjęcia nie zawsze oddają strukturę, kolor i wykończenie materiałów. Dlatego w salonie zbudowaliśmy całe łazienki: możesz dotknąć płytki, sprawdzić kabinę i porównać różne zestawienia, zanim podejmiesz decyzję.</p>
+   <p>Ekspozycję zmieniamy dwa razy w roku, podążając za aktualnymi trendami. Oprócz wyposażenia łazienki znajdziesz u nas sztukaterię, listwy przypodłogowe, deski elewacyjne i tarasowe, drzwi oraz panele winylowe.</p>
+   <p>Doradcy pomogą dobrać produkty do stylu wnętrza, potrzeb i budżetu, a architekci przygotują bezpłatną wizualizację 3D. Zamówiony towar dostarczamy na terenie całej Polski.</p>
+   <ul class="fakty" style="margin-top:28px">
+    <li style="border-color:var(--line)"><b style="color:var(--goldd)">500 m² ekspozycji</b><span style="color:var(--mut)">glazura, gresy, wanny, kabiny, armatura i meble</span></li>
+    <li style="border-color:var(--line)"><b style="color:var(--goldd)">Na miejscu w Piasecznie</b><span style="color:var(--mut)">salon przy ul. Dworcowej 10</span></li>
+    <li style="border-color:var(--line)"><b style="color:var(--goldd)">Wizualizacja 3D gratis</b><span style="color:var(--mut)">projekt przygotowują nasi architekci</span></li>
+    <li style="border-color:var(--line)"><b style="color:var(--goldd)">Dostawa w całej Polsce</b><span style="color:var(--mut)">szczegóły ustalisz z handlowcem</span></li>
+   </ul>
+  </div>
+ </div>
+</section>
+<section class="sec sz">
+ <div class="wrap">
+  <div class="sec-h">{DROP}<h2>Ekspozycja w salonie</h2><p>Tak wygląda salon przy Dworcowej 10. Kliknij zdjęcie, żeby je powiększyć.</p></div>
+  <div class="gr pion" data-g="s">{''.join(fig_s(i) for i in range(1, 13))}</div>
+ </div>
+</section>
+<section class="salon">
+ <div class="wrap">
+  <h2>Co mówią klienci</h2>
+  {OPINIE}
+ </div>
+</section>
+''' + pas_cta('Przyjdź obejrzeć łazienki na żywo', 'ul. Dworcowa 10, Piaseczno. Pon.-pt. 9:00-18:00, sobota 10:00-15:00.')
+page('salon.html', 'Salon łazienek Aqua Piaseczno - 500 m² ekspozycji, ul. Dworcowa 10', 'Salon łazienek Aqua w Piasecznie: 500 m² ekspozycji z gotowymi aranżacjami łazienek, wizualizacje 3D gratis, dostawa w całej Polsce.', main, 'salon.html', b)
+
+# ---------- oferta ----------
+h, b = ph([('Strona główna', 'index.html'), ('Oferta', None)], 'Wszystko do łazienki pod jednym dachem', 'Płytki, ceramika, wanny, kabiny, baterie, meble, grzejniki i akcesoria. Do tego materiały do wykończenia domu i tarasu.',
+          f'<img src="img/of-plytki-640.webp" srcset="img/of-plytki-400.webp 400w, img/of-plytki-640.webp 640w" sizes="(min-width:1000px) 420px, 80vw" width="640" height="800" alt="Stojaki z płytkami Tubądzin w salonie Aqua" fetchpriority="high" decoding="async">', 'pion')
+h = h.replace('class="ph-f pion"', 'class="ph-f pion" style="max-width:420px"')
+main = h + f'''
+<section class="sec">
+ <div class="wrap">
+  <div class="sec-h">{DROP}<h2>Grupy produktów</h2><p>Dużą część oferty zobaczysz w salonie w gotowych aranżacjach. Kliknij grupę, żeby zobaczyć szczegóły.</p></div>
+  <div class="of-grid c3">{''.join(of_card(g, '(min-width:1000px) 30vw, 46vw') for g in GRUPY)}</div>
+ </div>
+</section>
+''' + pas_cta('Nie wiesz, od czego zacząć?', 'Przyjdź do salonu albo zostaw kontakt. Doradca pomoże zestawić całą łazienkę i przygotuje wizualizację 3D.')
+page('oferta.html', 'Wyposażenie łazienek Piaseczno - oferta salonu Aqua', 'Oferta salonu łazienek Aqua w Piasecznie: płytki i gresy, ceramika, wanny, kabiny prysznicowe, baterie, meble i lustra, grzejniki, akcesoria, elewacja i tarasy.', main, 'oferta.html', b)
+
+for g in GRUPY:
+    slug, nazwa, img, alt, krot, h1, lead, lista, opis, zdj = g
+    if img.startswith('of-'):
+        im = f'<img src="img/{img}-640.webp" srcset="img/{img}-400.webp 400w, img/{img}-640.webp 640w" sizes="(min-width:1000px) 420px, 80vw" width="640" height="800" alt="{alt}" fetchpriority="high" decoding="async">'
+        cls = 'pion'
+    elif img.startswith('w'):
+        im = img_any(img, '(min-width:1000px) 560px, 92vw', eager=True); cls = ''
+    else:
+        im = img_any(img, '(min-width:1000px) 420px, 80vw', eager=True); cls = 'pion'
+    h, b = ph([('Strona główna', 'index.html'), ('Oferta', 'oferta.html'), (nazwa, None)], h1, lead, im, cls, f'<a class="btn" href="kontakt.html#form">Zapytaj w salonie {KR}</a><a class="btn ol" href="tel:{TEL1H}">{TEL1}</a>')
+    if cls == 'pion': h = h.replace('class="ph-f pion"', 'class="ph-f pion" style="max-width:420px"')
+    figs = ''.join((fig_w(int(k[1:])) if k.startswith('w') else fig_s(int(k[1:]), '(min-width:1100px) 31vw, (min-width:600px) 47vw, 92vw').replace('aspect', 'aspect')) for k in zdj)
+    inne = ''.join(f'<a href="oferta-{x[0]}.html"' + (' aria-current="page"' if x[0] == slug else '') + f'>{x[1]}</a>' for x in GRUPY)
+    main = h + f'''
+<section class="sec">
+ <div class="wrap txt2">
+  <div class="sec-h">{DROP}<h2>Co znajdziesz w salonie</h2></div>
+  <div><p class="ink2">{opis}</p><ul class="lista" style="margin-top:26px">{''.join(f'<li>{x}</li>' for x in lista)}</ul><p class="ink2" style="margin-top:22px">Aktualną dostępność, kolory i ceny potwierdzisz w salonie lub telefonicznie: <a href="tel:{TEL1H}" style="font-weight:500">{TEL1}</a>.</p></div>
+ </div>
+</section>
+<section class="sec sz">
+ <div class="wrap">
+  <div class="sec-h">{DROP}<h2>Z ekspozycji i wizualizacji</h2><p>Kliknij zdjęcie, żeby je powiększyć.</p></div>
+  <div class="gr" data-g="g">{figs}</div>
+  <h3 style="margin-top:clamp(40px,4vw,64px);font-size:clamp(22px,.8vw + 18px,30px)">Inne grupy produktów</h3>
+  <div class="inne">{inne}</div>
+ </div>
+</section>
+''' + pas_cta('Zobacz, jak to będzie wyglądać u Ciebie', 'Doradca dobierze produkty, a architekt przygotuje bezpłatną wizualizację 3D Twojej łazienki.')
+    page(f'oferta-{slug}.html', f'{h1} - salon Aqua Piaseczno', (lead[:150].rsplit(' ', 1)[0] + '. Salon Aqua, Piaseczno, ul. Dworcowa 10.') if len(lead) > 150 else lead + ' Salon Aqua, Piaseczno, ul. Dworcowa 10.', main, 'oferta.html', b)
+
+# ---------- wyprzedaż ----------
+PROD = [('Wanna wolnostojąca z ekspozycji', 's5', 'Akryl, biała, ok. 170 x 80 cm, z syfonem.', '3 490', '2 490'),
+        ('Zielona wanna wolnostojąca', 's3', 'Kolorowa wanna z ekspozycji przy stojakach z płytkami.', '5 900', '3 900'),
+        ('Kabina prysznicowa ze szkłem', 's11', 'Szkło przezroczyste, profile chrom, ok. 90 x 120 cm.', '2 800', '1 890'),
+        ('Zabudowa z podświetlanym lustrem', 's1', 'Szafka z umywalką i lustrem LED, komplet z ekspozycji.', '4 200', '2 900'),
+        ('Umywalka nablatowa w kolorze', 's7', 'Ceramika kolorowa, ok. 40 cm średnicy.', '890', '590'),
+        ('Zestaw baterii złotych', 's2', 'Bateria wannowa i umywalkowa, wykończenie złote.', '2 400', '1 650')]
+cards = ''
+for i, (n, k, op, st, nw) in enumerate(PROD, 1):
+    cards += f'''<figure class="pr" data-id="p{i}" data-n="{n}"><button class="zd" data-big="img/{k}-big.webp">{img_any(k, '(min-width:1600px) 22vw, (min-width:1100px) 30vw, (min-width:640px) 46vw, 92vw').replace('aspect', '')}</button>
+   <div class="pr-in"><h3>{n}</h3><p class="op">{op}</p><div class="ceny"><span class="cena">{nw} zł</span><span class="stara">{st} zł</span></div><p class="info">cena informacyjna, przykład</p><div class="dod"><button type="button" aria-pressed="false">Dodaj do rezerwacji</button></div></div></figure>'''
+h, b = ph([('Strona główna', 'index.html'), ('Wyprzedaż', None)], 'Wyprzedaż z ekspozycji', 'Aranżacje w salonie zmieniamy dwa razy w roku. Produkty z ekspozycji sprzedajemy wtedy taniej. Zaznacz to, co Cię interesuje, a salon oddzwoni.',
+          img_any('s5', '(min-width:1000px) 420px, 80vw', eager=True), 'pion', '<a class="btn" href="#produkty">Zobacz produkty</a><a class="btn ol" href="#rezerwacja">Jak działa rezerwacja</a>')
+h = h.replace('class="ph-f pion"', 'class="ph-f pion" style="max-width:420px"')
+main = h + f'''
+<section class="sec" id="produkty">
+ <div class="wrap">
+  <p class="uwaga">Na podglądzie są przykładowe pozycje, żeby pokazać, jak działa ta zakładka. Produkty, zdjęcia i ceny salon dodaje i usuwa samodzielnie w panelu.</p>
+  <div class="pr-grid" data-g="p">{cards}</div>
+  <div class="rez" id="rezerwacja">
+   <div class="rez-l">
+    {DROP}<h2 class="h2" style="font-size:clamp(28px,1.8vw + 18px,46px)">Twoja lista rezerwacji</h2>
+    <p style="margin-top:12px;color:var(--mut)">Rezerwacja jest wstępna i bezpłatna. To nie zakup: salon oddzwoni lub odpisze, potwierdzi dostępność i umówi odbiór lub dostawę.</p>
+    <ul id="rlist"></ul><p class="pusto" id="rpusto">Nie zaznaczono jeszcze produktów. Kliknij „Dodaj do rezerwacji” przy produkcie.</p>
+   </div>
+   <form id="form" novalidate>
+    <h3>Wyślij wstępną rezerwację</h3>
+    <p>Wystarczy telefon albo e-mail.</p>
+    <div class="f-row two"><label>Imię<input type="text" name="imie" autocomplete="name"></label><label>Telefon<input type="tel" name="tel" autocomplete="tel"></label></div>
+    <div class="f-row"><label>E-mail<input type="email" name="email" autocomplete="email"></label><label>Uwagi (nieobowiązkowo)<textarea name="msg" placeholder="np. odbiór w sobotę, pytanie o wymiary"></textarea></label></div>
+    <label class="f-chk"><input type="checkbox" name="rodo" required><span>Zgadzam się na kontakt w sprawie rezerwacji. Zasady przetwarzania danych opisuje <a href="polityka-prywatnosci.html">polityka prywatności</a>.</span></label>
+    <button class="btn" type="submit">Wyślij rezerwację</button>
+    <p class="f-ok" id="fok" hidden>To podgląd. Na docelowej stronie zgłoszenie z listą produktów trafi do salonu, a Ty dostaniesz potwierdzenie na e-mail.</p>
+   </form>
+  </div>
+ </div>
+</section>
+<a class="rbar" id="rbar" href="#rezerwacja">Lista rezerwacji <b id="rcnt">0</b></a>
+'''
+REZ_JS = r'''(function(){var d=document,sel={},ul=d.getElementById('rlist'),pu=d.getElementById('rpusto'),bar=d.getElementById('rbar'),cnt=d.getElementById('rcnt');
+function rys(){ul.innerHTML='';var k=Object.keys(sel);k.forEach(function(id){var li=d.createElement('li');li.textContent=sel[id];var b=d.createElement('button');b.type='button';b.textContent='usuń';b.onclick=function(){prz(id)};li.appendChild(b);ul.appendChild(li)});pu.hidden=k.length>0;cnt.textContent=k.length;bar.classList.toggle('on',k.length>0);
+d.querySelectorAll('.pr').forEach(function(p){var on=!!sel[p.dataset.id],b=p.querySelector('.dod button');b.setAttribute('aria-pressed',on);b.textContent=on?'W rezerwacji ✓':'Dodaj do rezerwacji'})}
+function prz(id){var p=d.querySelector('.pr[data-id="'+id+'"]');if(sel[id])delete sel[id];else sel[id]=p.dataset.n;rys()}
+d.querySelectorAll('.pr .dod button').forEach(function(b){b.onclick=function(){prz(b.closest('.pr').dataset.id)}});rys()})();'''
+page('wyprzedaz.html', 'Wyprzedaż z ekspozycji - salon łazienek Aqua Piaseczno', 'Wanny, kabiny, meble i baterie z ekspozycji salonu Aqua w Piasecznie w niższych cenach. Zaznacz produkty i wyślij bezpłatną wstępną rezerwację.', main, 'wyprzedaz.html', b, REZ_JS)
+
+# ---------- pytania ----------
+h, b = ph([('Strona główna', 'index.html'), ('Pytania i odpowiedzi', None)], 'Pytania i odpowiedzi', 'Najczęstsze pytania o wizualizacje 3D, ekspozycję, dostawę i wyprzedaż. Nie ma tu Twojego pytania? Zadzwoń, chętnie pomożemy.',
+          img_any('w9', '(min-width:1000px) 560px, 92vw', eager=True), '', f'<a class="btn" href="tel:{TEL1H}">Zadzwoń: {TEL1}</a>')
+faqld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
+main = h + f'''
+<section class="sec">
+ <div class="wrap faq-g">
+  <div class="sec-h">{DROP}<h2>Krótkie pytania, krótkie odpowiedzi</h2><p>Salon: ul. Dworcowa 10, Piaseczno. Pon.-pt. 9:00-18:00, sobota 10:00-15:00.</p></div>
+  <div class="faq">{faq_html(FAQ)}</div>
+ </div>
+</section>
+''' + pas_cta('Masz inne pytanie?', 'Zadzwoń albo napisz. Doradca odpowie i pomoże zaplanować łazienkę.')
+page('pytania.html', 'Pytania i odpowiedzi - salon łazienek Aqua Piaseczno', 'Wizualizacja 3D łazienki gratis, ekspozycja 500 m², dostawa w całej Polsce, wyprzedaż z ekspozycji, godziny otwarcia. Odpowiedzi salonu Aqua w Piasecznie.', main, 'pytania.html', b + ld(faqld))
+
+# ---------- kontakt ----------
+h, b = ph([('Strona główna', 'index.html'), ('Kontakt', None)], 'Zapraszamy do salonu', 'ul. Dworcowa 10, 05-500 Piaseczno. Przyjedź obejrzeć łazienki na żywo albo zostaw kontakt, a doradca oddzwoni.',
+          img_any('s6', '(min-width:1000px) 420px, 80vw', eager=True), 'pion', f'<a class="btn" href="tel:{TEL1H}">Zadzwoń: {TEL1}</a><a class="btn ol" href="#form">Formularz</a>')
+h = h.replace('class="ph-f pion"', 'class="ph-f pion" style="max-width:420px"')
+main = h + f'''
+<section class="sec" id="kontakt">
+ <div class="wrap kt">
+  <div class="kt-dane">
+   {DROP}
+   <h2 class="h2">Telefon i e-mail</h2>
+   <a class="kt-tel" href="tel:{TEL1H}">{TEL1}</a>
+   <a class="kt-tel" href="tel:{TEL2H}">{TEL2}</a>
+   <a class="kt-mail" href="mailto:{MAIL}">{MAIL}</a>
+   <div class="kt-adr">
+    <div><h3>Adres</h3><p>ul. Dworcowa 10<br>05-500 Piaseczno</p></div>
+    <div><h3>Godziny otwarcia</h3><p>pon.-pt. 9:00-18:00<br>sobota 10:00-15:00</p></div>
+    <div><h3>Wizualizacja 3D</h3><p>bezpłatnie, po umówieniu<br>z doradcą w salonie</p></div>
+    <div><h3>Dostawa</h3><p>na terenie całej Polski,<br>szczegóły u handlowca</p></div>
+   </div>
+   <p class="kt-soc"><a href="https://www.facebook.com/aquapiaseczno/" rel="noopener" target="_blank">Facebook</a><a href="https://www.instagram.com/salon.aqua.piaseczno/" rel="noopener" target="_blank">Instagram</a></p>
+  </div>
+  {FORM}
+ </div>
+ <div class="wrap"><div class="mapa duza"><iframe src="https://www.google.com/maps?q=Aqua+%C5%81azienka,+Dworcowa+10,+05-500+Piaseczno&amp;hl=pl&amp;output=embed" title="Mapa: ul. Dworcowa 10, Piaseczno" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div>
+</section>
+'''
+page('kontakt.html', 'Kontakt i dojazd - salon łazienek Aqua, Piaseczno ul. Dworcowa 10', 'Salon łazienek Aqua: ul. Dworcowa 10, 05-500 Piaseczno, tel. 501 594 063, 793 836 361, salon@aquapiaseczno.pl. Pon.-pt. 9-18, sob. 10-15. Mapa dojazdu.', main, 'kontakt.html', b + ld(ORG))
+
+# ---------- polityka ----------
+bc, b = crumbs([('Strona główna', 'index.html'), ('Polityka prywatności', None)])
+main = f'''<section class="ph"><div class="wrap">{bc}<h1>Polityka prywatności</h1><p class="lead">Jak salon Aqua przetwarza dane osób, które kontaktują się przez stronę.</p></div></section>
+<section class="sec"><div class="wrap polityka">
+<h2>Administrator danych</h2><p>Administratorem danych jest salon AQUA PIASECZNO, ul. Dworcowa 10, 05-500 Piaseczno, NIP 663-133-01-35, e-mail {MAIL}, tel. {TEL1}.</p>
+<h2>Jakie dane i po co</h2><p>Dane z formularzy (imię, telefon, e-mail, treść wiadomości, przesłane pliki oraz lista produktów w rezerwacji) przetwarzamy, aby odpowiedzieć na zapytanie, przygotować wizualizację lub obsłużyć wstępną rezerwację (art. 6 ust. 1 lit. b i f RODO).</p>
+<h2>Jak długo</h2><p>Dane przechowujemy przez czas potrzebny do obsługi zapytania, a potem przez okres przedawnienia ewentualnych roszczeń.</p>
+<h2>Twoje prawa</h2><p>Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przeniesienia oraz sprzeciwu, a także prawo skargi do Prezesa UODO.</p>
+<h2>Pliki cookies i statystyki</h2><p>Strona używa plików cookies niezbędnych do działania. Statystyki odwiedzin (Google Analytics) są uruchamiane dopiero po wyrażeniu zgody w banerze cookies. Mapa dojazdu jest wyświetlana przez Google Maps.</p>
+<p style="margin-top:28px;color:var(--mut)">Treść polityki zostanie uzupełniona i potwierdzona z salonem przed uruchomieniem strony.</p>
+</div></section>'''
+page('polityka-prywatnosci.html', 'Polityka prywatności - salon łazienek Aqua Piaseczno', 'Polityka prywatności i plików cookies salonu łazienek Aqua w Piasecznie.', main, '', b)
+
+# ---------- sitemap ----------
+fs = ['index.html', 'wizualizacje-3d.html', 'salon.html', 'oferta.html'] + [f'oferta-{g[0]}.html' for g in GRUPY] + ['wyprzedaz.html', 'pytania.html', 'kontakt.html', 'polityka-prywatnosci.html']
+open(os.path.join(D, 'sitemap.xml'), 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{BASE}{"" if f == "index.html" else f}</loc></url>\n' for f in fs) + '</urlset>\n')
+print('\n'.join(fs))

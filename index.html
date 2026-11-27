@@ -11,8 +11,8 @@
 <meta name="theme-color" content="#17181B">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch.png">
-<link rel="preload" as="image" href="img/hero-m-760.webp" imagesrcset="img/hero-m-480.webp 480w, img/hero-m-760.webp 760w" imagesizes="100vw" media="(max-width:899px)" fetchpriority="high">
-<link rel="preload" as="image" href="img/hero-1600.webp" imagesrcset="img/hero-1024.webp 1024w, img/hero-1600.webp 1600w, img/hero-2000.webp 1920w" imagesizes="100vw" media="(min-width:900px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/tlo-m-706.webp" imagesrcset="img/tlo-m-480.webp 480w, img/tlo-m-706.webp 706w" imagesizes="100vw" media="(max-width:899px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/tlo-1672.webp" imagesrcset="img/tlo-960.webp 960w, img/tlo-1280.webp 1280w, img/tlo-1672.webp 1672w" imagesizes="100vw" media="(min-width:900px)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="fonts/lora-rdzen.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/jost-rdzen.woff2" crossorigin>
 <style>
@@ -375,6 +375,52 @@ form .btn{margin-top:22px;width:100%}
 .polityka p,.polityka li{color:var(--ink2);max-width:75ch}
 .polityka p{margin-top:12px}
 .mapa.duza{aspect-ratio:auto;height:clamp(320px,40vw,520px)}
+/* logo: znak AQUA + PIASECZNO */
+.logo.lg2{display:flex;flex-direction:column;align-items:center;gap:7px;line-height:1;text-decoration:none}
+.logo.lg2 img{width:clamp(118px,8.4vw,164px);height:auto}
+.logo.lg2 span{display:flex;align-items:center;gap:8px;font:500 10px/1 Jost,system-ui,sans-serif;letter-spacing:.42em;padding-left:.42em;color:var(--gold);text-transform:uppercase}
+.logo.lg2 span::before,.logo.lg2 span::after{content:"";width:16px;height:1px;background:currentColor}
+.ft .logo.lg2{align-items:flex-start}
+.ft .logo.lg2 img{width:190px}
+/* menu: 7 pozycji + Kontakt */
+.nav{gap:clamp(16px,1.6vw,34px)}
+.nav a{font-size:16.5px}
+.hd-kont{min-height:50px;font-size:16px;padding:0 24px}
+@media (max-width:1279px){.nav,.hd-kont{display:none!important}.burger{display:grid!important}.mnav{display:flex!important}}
+.mnav-bot .btn+.btn{margin-top:10px}
+/* pierwszy ekran z tłem */
+.hero2 picture img{object-position:62% 50%}
+.hero2 .info a+a{margin-left:2px}
+.hero-not{position:absolute;right:clamp(10px,1.5vw,24px);bottom:clamp(10px,1.5vw,20px);margin:0;padding:6px 12px;border-radius:8px;background:rgba(16,17,19,.62);color:rgba(255,255,255,.88);font-size:12.5px;line-height:1.35;max-width:calc(100% - 20px)}
+@media (max-width:899px){.hero2 picture img{object-position:50% 50%}.hero2::before{background:linear-gradient(180deg,rgba(16,17,19,.5) 0,rgba(16,17,19,.2) 22%,rgba(16,17,19,.72) 48%,rgba(16,17,19,.9) 100%)}.hero2 .hero-in{padding-bottom:20px}.hero-not{position:relative;right:auto;bottom:auto;align-self:flex-start;margin:0 16px 16px;font-size:11.5px}}
+/* kafle pod pierwszym ekranem */
+.kafle{padding:clamp(22px,2.6vw,40px) 0 0}
+.kf-g{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:640px){.kf-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1200px){.kf-g{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+.kf-g a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:78px;padding:16px 18px 16px 24px;border:1px solid #E6D7B5;border-radius:16px;background:linear-gradient(135deg,#FAF3E4 0,#FFFDF8 100%);color:var(--ink);text-decoration:none;font:400 clamp(18px,.45vw + 16px,22px)/1.25 Jost,system-ui,sans-serif;transition:border-color .2s ease,background-color .2s ease,box-shadow .2s ease}
+.kf-g a:hover{border-color:var(--gold);box-shadow:0 6px 22px rgba(138,106,34,.12)}
+.kf-g i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#EAD6A6;font-style:normal;transition:transform .2s ease}
+.kf-g i::after{content:"";width:9px;height:9px;border:solid var(--ink);border-width:1.6px 1.6px 0 0;transform:translateX(-2px) rotate(45deg)}
+.kf-g a:hover i{transform:translateX(3px)}
+/* zaokrąglenia (styl jak na pchb.pl) */
+.btn{border-radius:10px}
+.of .ph,.poza .ph{border-radius:16px}
+.strip button,.gr button,.pr,.mapa,.mapa iframe{border-radius:16px;overflow:hidden}
+.ph-f img{border-radius:16px}.ph-f::before{border-radius:22px}
+.ph-f.kolo img,.ph-f.kolo::before{border-radius:50%}
+form{border-radius:18px}
+form input,form textarea{border-radius:10px}
+.inne a{border-radius:999px}
+.pr .dod button{border-radius:10px}
+.uwaga{border-radius:0 12px 12px 0}
+.rbar{border-radius:999px}
+.marki{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:640px){.marki{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){.marki{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.marki li{list-style:none;padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.marki b{display:block;font:500 22px/1.2 Lora,Georgia,serif}
+.marki span{display:block;margin-top:6px;color:var(--mut);font-size:15.5px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": "https://wylinka-podglad.pl/aqualazienka-koncepcja/#salon", "name": "Salon Łazienek Aqua Piaseczno", "alternateName": "Aqua Łazienka", "url": "https://wylinka-podglad.pl/aqualazienka-koncepcja/", "telephone": "+48 501 594 063", "email": "salon@aquapiaseczno.pl", "image": "https://wylinka-podglad.pl/aqualazienka-koncepcja/img/hero-2000.webp", "logo": "https://wylinka-podglad.pl/aqualazienka-koncepcja/img/logo-240.webp", "description": "Salon łazienek w Piasecznie: 500 m² ekspozycji, płytki, gresy, wanny, kabiny, armatura, meble i grzejniki. Bezpłatna wizualizacja 3D łazienki dla klientów salonu. Dostawa w całej Polsce.", "address": {"@type": "PostalAddress", "streetAddress": "ul. Dworcowa 10", "postalCode": "05-500", "addressLocality": "Piaseczno", "addressRegion": "mazowieckie", "addressCountry": "PL"}, "geo": {"@type": "GeoCoordinates", "latitude": 52.0678541, "longitude": 21.0170993}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "15:00"}], "areaServed": ["Piaseczno", "Warszawa", "powiat piaseczyński"], "sameAs": ["https://www.facebook.com/aquapiaseczno/", "https://www.instagram.com/salon.aqua.piaseczno/"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Bezpłatna wizualizacja 3D łazienki"}, "price": "0", "priceCurrency": "PLN"}]}</script></head>
 <body>
@@ -382,38 +428,46 @@ form .btn{margin-top:22px;width:100%}
 <a class="skip" href="#tresc" style="position:absolute;left:-9999px">Przejdź do treści</a>
 <header class="hd" id="hd">
  <div class="wrap">
-  <a class="logo" href="index.html" aria-label="Aqua Piaseczno - strona główna"><img src="img/logo-240.webp" width="240" height="240" alt="Aqua Piaseczno"></a>
-  <nav class="nav" aria-label="Menu główne"><a href="wizualizacje-3d.html">Wizualizacje 3D</a><a href="salon.html">Salon</a><a href="oferta.html">Oferta</a><a href="wyprzedaz.html">Wyprzedaż</a><a href="pytania.html">Pytania</a><a href="kontakt.html">Kontakt</a></nav>
-  <a class="btn hd-tel" href="tel:+48501594063">501 594 063</a>
+  <a class="logo lg2" href="index.html" aria-label="Aqua Piaseczno - strona główna"><img src="img/logo-aqua-360.webp" srcset="img/logo-aqua-360.webp 360w, img/logo-aqua-540.webp 540w" sizes="190px" width="360" height="63" alt="Aqua"><span>Piaseczno</span></a>
+  <nav class="nav" aria-label="Menu główne"><a href="oferta-plytki-i-gresy.html">Płytki</a><a href="oferta.html">Wyposażenie</a><a href="marki.html">Marki</a><a href="salon.html">Salon</a><a href="wizualizacje-3d.html">Wizualizacje 3D</a><a href="o-firmie.html">O firmie</a><a href="architekci.html">Architekci</a></nav>
+  <a class="btn hd-kont" href="kontakt.html">Kontakt</a>
   <button class="burger" id="burger" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mnav"><span></span></button>
  </div>
 </header>
 <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu">
  <div class="mnav-top">
-  <a class="logo" href="index.html" aria-label="Aqua Piaseczno - strona główna"><img src="img/logo-120.webp" width="120" height="120" alt="Aqua Piaseczno"></a>
+  <a class="logo lg2" href="index.html" aria-label="Aqua Piaseczno - strona główna"><img src="img/logo-aqua-360.webp" srcset="img/logo-aqua-360.webp 360w, img/logo-aqua-540.webp 540w" sizes="190px" width="360" height="63" alt="Aqua"><span>Piaseczno</span></a>
   <button class="mnav-x" id="mnavx" aria-label="Zamknij menu">&times;</button>
  </div>
- <ul><li><a href="index.html">Strona główna</a></li><li><a href="wizualizacje-3d.html">Wizualizacje 3D</a></li><li><a href="salon.html">Salon w Piasecznie</a></li><li><a href="oferta.html">Oferta</a></li><li><a href="wyprzedaz.html">Wyprzedaż z ekspozycji</a></li><li><a href="pytania.html">Pytania i odpowiedzi</a></li><li><a href="kontakt.html">Kontakt i dojazd</a></li></ul>
+ <ul><li><a href="index.html">Strona główna</a></li><li><a href="oferta-plytki-i-gresy.html">Płytki i gresy</a></li><li><a href="oferta.html">Wyposażenie łazienki</a></li><li><a href="marki.html">Marki</a></li><li><a href="salon.html">Salon w Piasecznie</a></li><li><a href="wizualizacje-3d.html">Wizualizacje 3D</a></li><li><a href="o-firmie.html">O firmie</a></li><li><a href="architekci.html">Dla architektów</a></li><li><a href="wyprzedaz.html">Wyprzedaż z ekspozycji</a></li><li><a href="pytania.html">Pytania i odpowiedzi</a></li><li><a href="kontakt.html">Kontakt i dojazd</a></li></ul>
  <div class="mnav-bot">
   <a class="btn" href="tel:+48501594063">Zadzwoń: 501 594 063</a>
+  <a class="btn ol ciem" href="tel:+48880957377">Zadzwoń: 880 957 377</a>
   <p>ul. Dworcowa 10, Piaseczno · pon.-pt. 9-18, sob. 10-15</p>
  </div>
 </div>
 <main id="tresc">
-
-<section class="hero">
+<section class="hero hero2">
  <picture>
-  <source media="(max-width:899px)" srcset="img/hero-m-480.webp 480w, img/hero-m-760.webp 760w" sizes="100vw" width="760" height="1013">
-  <img src="img/hero-1600.webp" srcset="img/hero-1024.webp 1024w, img/hero-1600.webp 1600w, img/hero-2000.webp 1920w" sizes="100vw" width="1600" height="1200" alt="Ekspozycja w salonie Aqua: granatowa ściana z okrągłym lustrem, kabina z miedzianą płytką i szafka z umywalką" fetchpriority="high" decoding="async">
+  <source media="(max-width:899px)" srcset="img/tlo-m-480.webp 480w, img/tlo-m-706.webp 706w" sizes="100vw" width="706" height="941">
+  <img src="img/tlo-1672.webp" srcset="img/tlo-960.webp 960w, img/tlo-1280.webp 1280w, img/tlo-1672.webp 1672w" sizes="100vw" width="1672" height="941" alt="Jasna łazienka z wanną wolnostojącą, złotą baterią i okrągłym podświetlanym lustrem" fetchpriority="high" decoding="async">
  </picture>
  <div class="wrap hero-in">
-  <h1>Salon łazienek w&nbsp;Piasecznie&nbsp;- tysiąc pomysłów na Twoją łazienkę</h1>
-  <p class="lead">500 m² ekspozycji przy ul. Dworcowej 10: płytki, wanny, kabiny, armatura i meble pod jednym dachem. Wizualizację 3D Twojej łazienki przygotujemy gratis.</p>
-  <a class="btn" href="kontakt.html#form">Umów bezpłatną wizualizację <svg aria-hidden="true"><use href="#kr"/></svg></a>
-  <p class="info">Tel. <a href="tel:+48501594063">501 594 063</a> · pon.-pt. 9-18, sob. 10-15</p>
+  <h1>Salon łazienek i&nbsp;płytek w&nbsp;Piasecznie</h1>
+  <p class="lead">Na 500 m² ekspozycji zobaczysz ponad 40 gotowych aranżacji łazienek oraz najnowsze kolekcje płytek gresowych do całego domu od polskich i zagranicznych producentów. Pomożemy Ci dobrać produkty i przygotujemy bezpłatną wizualizację łazienki 3D.</p>
+  <a class="btn" href="kontakt.html#form">Umów bezpłatną wizualizację 3D</a>
+  <p class="info">Tel. <a href="tel:+48501594063">501 594 063</a> · <a href="tel:+48880957377">880 957 377</a> · pon.-pt. 9-18, sob. 10-15</p>
+ </div>
+ <p class="hero-not">Wizualizacja poglądowa wygenerowana przez AI. Nie przedstawia ekspozycji salonu.</p>
+</section>
+<section class="kafle" aria-label="Na skróty">
+ <div class="wrap kf-g">
+  <a href="oferta-plytki-i-gresy.html">Płytki i gresy<i aria-hidden="true"></i></a>
+  <a href="oferta.html">Wyposażenie łazienki<i aria-hidden="true"></i></a>
+  <a href="wizualizacje-3d.html">Wizualizacja 3D gratis<i aria-hidden="true"></i></a>
+  <a href="wyprzedaz.html">Wyprzedaż z ekspozycji<i aria-hidden="true"></i></a>
  </div>
 </section>
-
 
 <section class="sec" id="galeria">
  <div class="wrap"><div class="sec-h"><svg class="drop" aria-hidden="true"><use href="#kr"/></svg><h2>Zobacz łazienkę, zanim zaczniesz remont</h2><p>Wizualizacja 3D pozwala ocenić zestawienie płytek, ceramiki i mebli jeszcze przed remontem i porównać kilka wariantów. Przesuń zdjęcia palcem albo myszką, kliknij, żeby powiększyć.</p></div></div>
@@ -455,7 +509,7 @@ form .btn{margin-top:22px;width:100%}
  <div class="wrap">
   <div class="sec-h"><svg class="drop" aria-hidden="true"><use href="#kr"/></svg><h2>Wszystko do łazienki pod jednym dachem</h2><p>Od płytek po lustro i grzejnik. Dużą część zobaczysz w salonie w gotowych aranżacjach łazienek. Kliknij grupę, żeby zobaczyć szczegóły.</p></div>
   <div class="of-grid"><figure class="of"><a href="oferta-plytki-i-gresy.html"><div class="ph"><img src="img/of-plytki-400.webp" srcset="img/of-plytki-400.webp 400w, img/of-plytki-640.webp 640w" sizes="(min-width:1500px) 15vw, (min-width:1000px) 30vw, 46vw" width="640" height="800" alt="Stojaki z płytkami Tubądzin w salonie Aqua" loading="lazy" decoding="async"></div><h3>Płytki i gresy</h3><p>Glazura i gresy do łazienki, m.in. Tubądzin.</p><span class="wiecej">Zobacz</span></a></figure><figure class="of"><a href="oferta-ceramika.html"><div class="ph"><img src="img/of-ceramika-400.webp" srcset="img/of-ceramika-400.webp 400w, img/of-ceramika-640.webp 640w" sizes="(min-width:1500px) 15vw, (min-width:1000px) 30vw, 46vw" width="640" height="800" alt="Kolorowe umywalki nablatowe na ekspozycji" loading="lazy" decoding="async"></div><h3>Ceramika łazienkowa</h3><p>Umywalki, miski WC, bidety.</p><span class="wiecej">Zobacz</span></a></figure><figure class="of"><a href="oferta-wanny.html"><div class="ph"><img src="img/of-wanny-400.webp" srcset="img/of-wanny-400.webp 400w, img/of-wanny-640.webp 640w" sizes="(min-width:1500px) 15vw, (min-width:1000px) 30vw, 46vw" width="640" height="800" alt="Wanna wolnostojąca na ekspozycji w salonie" loading="lazy" decoding="async"></div><h3>Wanny</h3><p>Wolnostojące i do zabudowy.</p><span class="wiecej">Zobacz</span></a></figure><figure class="of"><a href="oferta-kabiny-prysznicowe.html"><div class="ph"><img src="img/of-kabiny-400.webp" srcset="img/of-kabiny-400.webp 400w, img/of-kabiny-640.webp 640w" sizes="(min-width:1500px) 15vw, (min-width:1000px) 30vw, 46vw" width="640" height="800" alt="Kabina prysznicowa ze szklanymi drzwiami na ekspozycji" loading="lazy" decoding="async"></div><h3>Kabiny prysznicowe</h3><p>Kabiny, także parowe, m.in. Radaway.</p><span class="wiecej">Zobacz</span></a></figure><figure class="of"><a href="oferta-baterie.html"><div class="ph"><img src="img/s2-600.webp" srcset="img/s2-360.webp 360w, img/s2-600.webp 600w, img/s2-big.webp 1000w" sizes="(min-width:1500px) 15vw, (min-width:1000px) 30vw, 46vw" width="600" height="800" alt="Wanna z marmurem i złotą baterią" loading="lazy" decoding="async"></div><h3>Baterie łazienkowe</h3><p>Umywalkowe, wannowe, podtynkowe.</p><span class="wiecej">Zobacz</span></a></figure><figure class="of"><a href="oferta-meble-i-lustra.html"><div class="ph"><img src="img/of-meble-400.webp" srcset="img/of-meble-400.webp 400w, img/of-meble-640.webp 640w" sizes="(min-width:1500px) 15vw, (min-width:1000px) 30vw, 46vw" width="640" height="800" alt="Szafka z umywalką i podświetlanym lustrem" loading="lazy" decoding="async"></div><h3>Meble i lustra</h3><p>Szafki, blaty, lustra z podświetleniem.</p><span class="wiecej">Zobacz</span></a></figure></div>
-  <a class="lnk" href="oferta.html">Cała oferta: także grzejniki, akcesoria, elewacja i tarasy</a>
+  <a class="lnk" href="oferta.html">Całe wyposażenie: także grzejniki, akcesoria, elewacja, tarasy i mycie elewacji</a>
  </div>
 </section>
 <section class="sec sz">
@@ -482,11 +536,11 @@ form .btn{margin-top:22px;width:100%}
  <div class="wrap">
   <div class="ft-g">
    <div>
-    <a class="logo" href="index.html" aria-label="Aqua Piaseczno - strona główna"><img src="img/logo-240.webp" width="240" height="240" alt="Aqua Piaseczno" loading="lazy"></a>
+    <a class="logo lg2" href="index.html" aria-label="Aqua Piaseczno - strona główna"><img src="img/logo-aqua-360.webp" srcset="img/logo-aqua-360.webp 360w, img/logo-aqua-540.webp 540w" sizes="190px" width="360" height="63" alt="Aqua" loading="lazy"><span>Piaseczno</span></a>
     <p class="ft-claim">Salon łazienek w Piasecznie. Tysiąc pomysłów na Twoją łazienkę.</p>
    </div>
-   <div><h4>Strona</h4><ul><li><a href="wizualizacje-3d.html">Wizualizacje 3D</a></li><li><a href="salon.html">Salon</a></li><li><a href="oferta.html">Oferta</a></li><li><a href="wyprzedaz.html">Wyprzedaż</a></li><li><a href="pytania.html">Pytania</a></li></ul></div>
-   <div><h4>Kontakt</h4><ul><li><a href="tel:+48501594063">501 594 063</a></li><li><a href="tel:+48793836361">793 836 361</a></li><li><a href="mailto:salon@aquapiaseczno.pl">salon@aquapiaseczno.pl</a></li><li><a href="kontakt.html">Dojazd i godziny</a></li></ul></div>
+   <div><h4>Strona</h4><ul><li><a href="oferta-plytki-i-gresy.html">Płytki i gresy</a></li><li><a href="oferta.html">Wyposażenie łazienki</a></li><li><a href="marki.html">Marki</a></li><li><a href="salon.html">Salon w Piasecznie</a></li><li><a href="wizualizacje-3d.html">Wizualizacje 3D</a></li><li><a href="o-firmie.html">O firmie</a></li><li><a href="architekci.html">Dla architektów</a></li><li><a href="wyprzedaz.html">Wyprzedaż z ekspozycji</a></li><li><a href="pytania.html">Pytania i odpowiedzi</a></li></ul></div>
+   <div><h4>Kontakt</h4><ul><li><a href="tel:+48501594063">501 594 063</a></li><li><a href="tel:+48880957377">880 957 377</a></li><li><a href="tel:+48793836361">793 836 361</a></li><li><a href="mailto:salon@aquapiaseczno.pl">salon@aquapiaseczno.pl</a></li><li><a href="kontakt.html">Dojazd i godziny</a></li></ul></div>
    <div><h4>Salon</h4><ul><li>ul. Dworcowa 10, 05-500 Piaseczno</li><li>pon.-pt. 9-18, sob. 10-15</li><li>wizualizacje 3D bezpłatnie</li></ul></div>
   </div>
   <div class="ft-bot">
