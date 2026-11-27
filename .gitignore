@@ -2,3 +2,4 @@ build.py
 src.html
 *.part
 build_strony.py
+*.bak_*
